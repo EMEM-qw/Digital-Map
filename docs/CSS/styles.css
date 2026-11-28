@@ -205,6 +205,10 @@ nav img {
     font-size: 20px;
   }
 
+  .homelogo {
+    display: none;
+  }
+
   .nav-links {
     position: absolute;
     background: #201d53;
@@ -230,6 +234,10 @@ nav img {
   }
 
   .nav-links ul li a {
+    margin-left: 16px;
+  }
+
+  .nav-links ul li:first-child > a {
     margin-left: 16px;
   }
 
