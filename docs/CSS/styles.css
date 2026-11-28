@@ -1,5 +1,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&display=swap');
 
+html {
+  scrollbar-gutter: stable;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -9,6 +13,13 @@
 }
 
 body {
+  min-height: 100vh;
+  background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+    url('Assets/BACKGROUNDING.png') no-repeat center center / cover;
+}
+
+.hero {
+  position: relative;
   min-height: 100vh;
   background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
     url('Assets/BACKGROUNDING.png') no-repeat center center / cover;
@@ -44,6 +55,14 @@ nav img {
   text-align: right;
 }
 
+.homelogo {
+  display: inline-block;
+  height: auto;           
+  width: 35px;
+  margin-right: 4px;
+  filter: brightness(0) invert(1);
+  vertical-align: middle;
+}
 .nav-links ul li {
   display: inline-block;
   list-style: none;
@@ -57,6 +76,10 @@ nav img {
   position: relative;
   font-size: 1.1em;
   margin-left: 40px;
+}
+
+.nav-links ul li:first-child > a {
+  margin-left: 8px;
 }
  
 .nav-links ul li a::after{
@@ -77,6 +100,17 @@ nav img {
     transform: scaleX(1);
     transform-origin: left;
   }
+
+.nav-links ul li a.home-icon-credit {
+  margin-left: 8px;
+  color: #ddd;
+  font-size: .65em;
+  font-weight: 400;
+}
+
+.nav-links ul li a.home-icon-credit::after {
+  display: none;
+}
   
 .nav-links a.map-button {
  display: inline-flex;
@@ -100,6 +134,10 @@ nav img {
 .nav-links a.map-button:hover,
 .nav-links a.map-button.active {
   background-color: #fff;
+  background-image: url("Assets/Pattern.jpg");
+  background-size:cover;
+  background-position:center;
+  background-size: 200% auto;
   color: #162938;
 }
 
@@ -116,6 +154,18 @@ nav img {
   left: 50%;
   transform: translate(-50%,-50%);
   text-align: Center;
+}
+
+.School {
+  min-height: 100vh;
+  padding: 64px 10%;
+  background-color: #f4f4f4;
+  color: #162938;
+  text-align: center;
+}
+
+.School h1 {
+  margin-bottom: 12px;
 }
 
 .content h1{
@@ -164,10 +214,10 @@ nav img {
     width: 200px;
     top: 0;
     right: -200px;
-    text-align: center;
+    text-align: left;
     z-index: 2;
     transition: 1s;
-    align-items: center;
+    align-items: flex-start;
     gap: 0;
   }
 
@@ -180,12 +230,12 @@ nav img {
   }
 
   .nav-links ul li a {
-    margin-left: 0;
+    margin-left: 16px;
   }
 
   .nav-links a.map-button {
     border: none;
-    margin-left: 0;
+    margin-left: 16px;
   }
 
   .menu-open,
@@ -210,6 +260,6 @@ nav img {
   .nav-links ul {
     width: 100%;
     padding: 30px 0;
-    text-align: center;
+    text-align: left;
   }
 }
