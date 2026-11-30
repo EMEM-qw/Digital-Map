@@ -55,14 +55,6 @@ nav img {
   text-align: right;
 }
 
-.homelogo {
-  display: inline-block;
-  height: auto;           
-  width: 35px;
-  margin-right: 4px;
-  filter: brightness(0) invert(1);
-  vertical-align: middle;
-}
 .nav-links ul li {
   display: inline-block;
   list-style: none;
@@ -128,7 +120,7 @@ nav img {
  color: #fff;
  font-weight: 700;
  margin-left: 24px;
- transition: .5s;
+ transition: .1s;
 }
 
 .nav-links a.map-button:hover,
@@ -138,12 +130,21 @@ nav img {
   background-size:cover;
   background-position:center;
   background-size: 200% auto;
-  color: #162938;
+  color: #343333;
 }
 
 .nav-links a.map-button:focus-visible {
   outline: 2px solid #fff;
   outline-offset: 3px;
+}
+
+.homelogo {
+  display: inline-block;
+  height: auto;           
+  width: 35px;
+  margin-right: 4px;
+  filter: brightness(0) invert(1);
+  vertical-align: middle;
 }
 
 .content{
@@ -159,16 +160,19 @@ nav img {
 .School {
   min-height: 100vh;
   padding: 64px 10%;
-  background-color: #F5F5F3;
-  color: #162938;
+  background-color: #343333;
+  color: #F5F5F3;
   text-align: center;
 }
 
+.School .Paragraph1{
+  color:#F5F5F3
+}
 .School1 {
   min-height: 100vh;
   padding: 64px 10%;
   background-color: #F5F5F3;
-  color: #162938;
+  color: #343333;
   display: grid;
   place-items: center;
 }
@@ -177,7 +181,7 @@ nav img {
   min-height: 100vh;
   padding: 64px 10%;
   background-color: #F5F5F3;
-  color: #162938;
+  color: #343333;
   display: grid;
   place-items: center;
 }
@@ -219,8 +223,12 @@ nav img {
 
 .School h1 {
   margin-bottom: 4px;
+  FONT-SIZE: 70PX;
 }
 
+.School .Paragraph1 {
+  font-size: 20px;
+}
 .content h1{
   font-size: 100px;
 }
@@ -243,8 +251,8 @@ nav img {
 }
 
 .link:hover{
-  border: 1px ;
-  background: #162938;
+  border: 1px solid #fff;
+  background: #343333;
   transition: 1s;
 }
 
@@ -259,12 +267,222 @@ nav img {
     font-size: 16px;
 }
 
+.School3 {
+  min-height: 100vh;
+  padding: 64px 10%;
+  background-color: #f5f5f3;
+  color: #F5F5F3;
+  text-align: center;
+}
+
+.School3 h1 {
+  margin-bottom: 4px;
+  color: #343333;
+}
+
+.School3 > p {
+  margin: 0 auto 32px;
+  color: #343333;
+  font-size: 16px;
+}
+
+.school3-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.school3-card {
+  padding: 24px;
+  background: #fff;
+  border: 1px solid #e2e4e1;
+  border-radius: 8px;
+  text-align: left;
+}
+
+.school3-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.school3-icon {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 50%;
+  background: #e9edeb;
+  color: #343333;
+  font-size: 22px;
+}
+
+.school3-header span {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  color: #777;
+}
+
+.school3-info {
+  padding: 0;
+  text-align: center;
+}
+
+.school3-info img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+.school3-info h3 {
+  margin: 10px 0;
+  font-size: 18px;
+}
+
+.school3-info p {
+  color: #666;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.site-footer {
+  padding: 48px 10% 20px;
+  background: #1f1f1f;
+  color: #F5F5F3;
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.site-footer h2 {
+  margin-bottom: 12px;
+  font-size: 1rem;
+}
+
+.footer-brand h2 {
+  font-size: 1.4rem;
+}
+
+.footer-brand p,
+.footer-contact p {
+  margin-bottom: 8px;
+  color: #d3d3d0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.footer-nav {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+
+.footer-nav a {
+  width: fit-content;
+  color: #d3d3d0;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.footer-nav a:hover,
+.footer-nav a:focus-visible {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.footer-copyright {
+  max-width: 1100px;
+  margin: 32px auto 0;
+  padding-top: 16px;
+  border-top: 1px solid #555;
+  color: #d3d3d0;
+  font-size: 0.8rem;
+  text-align: center;
+}
+
 .features-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 24px;
     max-width: 1100px;
     margin: 0 auto;
+}
+
+.features-swiper {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 8px;
+    overflow: hidden;
+}
+
+.features-swiper .features-grid {
+    display: flex;
+    width: auto;
+    max-width: none;
+    gap: 0;
+    margin: 0;
+}
+
+.features-swiper .feature-box {
+    height: auto;
+}
+
+.features-swiper .swiper-slide {
+    transform: scale(1);
+    transition: transform 250ms ease;
+}
+
+.features-swiper .swiper-slide-active {
+    position: relative;
+    z-index: 1;
+    transform: scale(1.04);
+}
+
+.features-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin: 24px auto 0;
+}
+
+.features-controls button {
+    display: grid;
+    width: 40px;
+    height: 40px;
+    place-items: center;
+    border: 1px solid #343333;
+    border-radius: 50%;
+    background: #fff;
+    color: #343333;
+    cursor: pointer;
+}
+
+.features-controls button.swiper-button-disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.features-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: auto !important;
+}
+
+.features-pagination .swiper-pagination-bullet {
+    margin: 0 4px !important;
+    background: #F5F5F3;
 }
 
 .feature-box {
@@ -290,7 +508,7 @@ nav img {
     place-items: center;
     border-radius: 50%;
     background: #e9edeb;
-    color: #162938;
+    color: #343333;
     font-size: 22px;
 }
 
@@ -333,11 +551,11 @@ a.Interactable-Map-Button {
  max-width: 1050px;
  height: 55px;
  background: transparent;
- Border: 2px solid #162938;
+ Border: 2px solid #343333;
  border-radius: 6px;
  cursor: pointer;
  font-size: 1em;
- color: #162938;
+ color: #343333;
  font-weight: 700;
  margin: 24px auto 0;
  transition: .5s;
@@ -345,7 +563,7 @@ a.Interactable-Map-Button {
 
 a.Interactable-Map-Button:hover,
 a.Interactable-Map-Button.active {
-  background-color: #162938;
+  background-color: #343333;
   background-size:cover;
   background-position:center;
   background-size: 200% auto;
@@ -353,10 +571,26 @@ a.Interactable-Map-Button.active {
 }
 
 a.Interactable-Map-Button:focus-visible {
-  outline: 2px solid #162938;
+  outline: 2px solid #343333;
   outline-offset: 3px;}
 
+.Foot{
+  Background: #343434;
+}
+
 @media (max-width: 700px) {
+  .header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    width: 100%;
+  }
+
+  nav {
+    background-color: #1f1f1f;
+  }
+
   .content h1 {
     font-size: 50px;
   }
@@ -367,6 +601,30 @@ a.Interactable-Map-Button:focus-visible {
 
   .School {
     padding: 48px 16px;
+  }
+
+  .School3 {
+    padding: 48px 16px;
+  }
+
+  .site-footer {
+    padding: 36px 16px 18px;
+  }
+
+  .footer-content {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .footer-nav {
+    width: 100%;
+    padding: 0;
+    justify-items: start;
+    text-align: left;
+  }
+
+  .footer-copyright {
+    margin-top: 24px;
   }
 
   .School1 {
@@ -384,7 +642,8 @@ a.Interactable-Map-Button:focus-visible {
   }
 
   .school1-copy h1 {
-    font-size: clamp(2.5rem, 12vw, 4rem);
+    font-size: clamp(3.5rem, 12vw, 4rem);
+    font-weight: 1000;
   }
 
   .school1-image img {
@@ -393,10 +652,38 @@ a.Interactable-Map-Button:focus-visible {
   }
 
   .School > h1 {
-    font-size: clamp(1.5rem, 6vw, 2rem);
+    font-size: clamp(1.8rem, 6vw, 2rem);
+  }
+
+  .School > .Paragraph1{
+    font-size: clamp(0.9rem, 1vw, 2rem);
+  }
+
+  .School3 > h1 {
+    font-size: clamp(1.8rem, 6vw, 2rem);
+  }
+
+  .School3 > p {
+    font-size: clamp(0.9rem, 1vw, 2rem);
+  }
+
+  .feature-info h3{
+    color: #343333;
+    font-weight: 1000;
+  }
+
+  .school3-info h3 {
+    color: #343333;
+    font-weight: 1000;
   }
 
   .features-grid {
+    grid-template-columns: 1fr;
+    width: 100%;
+    gap: 16px;
+  }
+
+  .school3-grid {
     grid-template-columns: 1fr;
     width: 100%;
     gap: 16px;
@@ -408,7 +695,7 @@ a.Interactable-Map-Button:focus-visible {
 
   .nav-links {
     position: absolute;
-    background: #162938;
+    background: #343333;
     display: flex;
     flex-direction: column;
     height: 100vh;
@@ -468,4 +755,5 @@ a.Interactable-Map-Button:focus-visible {
     padding: 30px 0;
     text-align: left;
   }
+  
 }
