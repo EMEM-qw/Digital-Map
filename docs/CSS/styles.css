@@ -4,6 +4,10 @@ html {
   scrollbar-gutter: stable;
 }
 
+html.hero1-page {
+  background-color: #F5F5F3;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -16,6 +20,26 @@ body {
   min-height: 100vh;
   background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
     url('Assets/BACKGROUND.png') no-repeat center center / cover;
+}
+
+.Hero1 {
+  min-height: 20vh;
+  position: relative;
+  isolation: isolate;
+  background: #f5f5f3;
+  width: 100%;
+  text-align: center;
+}
+
+.Hero1::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: 75vh;
+  background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+    url('Assets/BACKGROUND1.jpg') no-repeat center center / cover;
+  pointer-events: none;
 }
 
 .hero {
@@ -226,8 +250,13 @@ nav img {
   FONT-SIZE: 70PX;
 }
 
+.School3 h3 {
+  color: #343333
+}
+
 .School .Paragraph1 {
-  font-size: 20px;
+  Font-size: 20px;
+  Font-weight: 10%;
 }
 .content h1{
   font-size: 100px;
@@ -251,13 +280,12 @@ nav img {
 }
 
 .link:hover{
-  border: 1px solid #fff;
+  border: 1px ;
   background: #343333;
   transition: 1s;
 }
 
-.menu-open,
-.menu-close {
+.menu-open {
   display: none;
 }
 
@@ -348,6 +376,72 @@ nav img {
   color: #666;
   font-size: 14px;
   line-height: 1.6;
+}
+
+.Aboutmain1 h1{
+  Font-size: 65px;
+  position: relative;
+  top: 15px;
+  font-weight: bold;
+}
+
+.Aboutmain1 p {
+  font-weight: 100;
+  top: 35px;
+  position:relative;
+  line-height: 20px;
+}
+
+.Aboutmain1 h1, p {
+  color: #f5f5f3;
+}
+
+.about-cards-swiper {
+  max-width: 1100px;
+  margin: 0 auto;
+  overflow: visible;
+}
+
+.about-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 40px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.about-cards-grid .swiper-slide {
+  width: auto;
+  height: auto;
+}
+
+.about-card {
+  padding: 24px;
+  background: #fff;
+  border: 1px solid #e2e4e1;
+  border-radius: 0;
+  text-align: left;
+  position: relative;
+  top: 100px;
+}
+
+.about-card:nth-child(2) {
+  top: 65px;
+}
+
+.about-card-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 250px;
+  min-height:60px;
+}
+.about-card-info img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
 }
 
 .site-footer {
@@ -578,7 +672,22 @@ a.Interactable-Map-Button:focus-visible {
   Background: #343434;
 }
 
+.about-page1 body {
+  min-height: 100vh;
+  background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
+    url('Assets/BACKGROUND.png') no-repeat center center / cover;
+}
+
 @media (max-width: 700px) {
+  html.hero1-page {
+    background-color: #f5f5f3;
+  }
+
+  .Hero1 {
+    min-height: 100vh;
+    background: linear-gradient(to bottom, #1f1f1f 100px, #f5f5f3 100px);
+  }
+
   .header {
     position: fixed;
     top: 0;
@@ -588,7 +697,12 @@ a.Interactable-Map-Button:focus-visible {
   }
 
   nav {
+    position: relative;
+    z-index: 10;
     background-color: #1f1f1f;
+    border: 0;
+    outline: 0;
+    box-shadow: none;
   }
 
   .content h1 {
@@ -614,13 +728,6 @@ a.Interactable-Map-Button:focus-visible {
   .footer-content {
     grid-template-columns: 1fr;
     gap: 28px;
-  }
-
-  .footer-nav {
-    width: 100%;
-    padding: 0;
-    justify-items: start;
-    text-align: left;
   }
 
   .footer-copyright {
@@ -677,6 +784,107 @@ a.Interactable-Map-Button:focus-visible {
     font-weight: 1000;
   }
 
+  .about-cards-grid {
+    display: flex;
+    width: 100%;
+    max-width: none;
+    gap: 0;
+    margin: 0;
+  }
+
+  .about-cards-swiper {
+    flex: 1 1 0;
+    width: min(100%, 420px);
+    min-height: 160px;
+    position: relative;
+    margin: 28px auto 0;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+  }
+
+  .about-cards-grid .swiper-slide {
+    height: 100%;
+  }
+
+  .about-card {
+    top: 0;
+    height: 100%;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: 16px;
+    background: #f5f5f3;
+    box-shadow: none;
+  }
+
+  .about-card:nth-child(2) {
+    top: 0;
+  }
+
+  .about-card-header {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    margin: 0;
+    background: #f5f5f3;
+  }
+
+  .about-card img,
+  .about-card-header img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .Hero1::before {
+    display: none;
+  }
+
+  .Aboutmain1 {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: calc(100vh - 60px);
+    min-height: calc(100dvh - 60px);
+    margin: 0;
+    padding: 24px 12px;
+    border: 0;
+    border-radius: 24px;
+    color: #fff;
+    box-shadow: none;
+    background-color: #1f1f1f;
+    background-image:
+      linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+      url('Assets/BACKGROUND1.jpg');
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+  }
+
+  .Aboutmain1 > h1 {
+    top: 0;
+    margin: 0 16px 16px;
+    color: #fff;
+    font-size: clamp(42px, 12vw, 58px);
+  }
+
+  .Aboutmain1 > p {
+    position: static;
+    width: min(100%, 38rem);
+    margin: 0 auto;
+    color: #fff;
+    font-size: clamp(16px, 4.2vw, 18px);
+    font-weight: 400;
+    line-height: 1.4;
+  }
+
+  .Aboutmain1 > p br {
+    display: none;
+  }
+
   .features-grid {
     grid-template-columns: 1fr;
     width: 100%;
@@ -694,20 +902,20 @@ a.Interactable-Map-Button:focus-visible {
   }
 
   .nav-links {
-    position: absolute;
-    background: #343333;
     display: flex;
+    width: min(80%, 600px);
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 12px;
     flex-direction: column;
-    height: 100vh;
-    width: 200px;
-    top: 0;
-    right: 0;
-    clip-path: inset(0 0 0 100%);
-    text-align: left;
-    z-index: 2;
-    transition: clip-path 1s;
     align-items: flex-start;
-    gap: 0;
+    gap: 0.5rem;
+    padding: 1.5rem 6%;
+    border-radius: 10px;
+    background: #1f1f1f;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 300ms ease;
   }
 
   .nav-links.is-open {
@@ -729,10 +937,29 @@ a.Interactable-Map-Button:focus-visible {
   .nav-links a.map-button {
     border: none;
     margin-left: 16px;
+    background-color: #fff;
+    background-image: url("Assets/Pattern.jpg");
+    background-size: 200% auto;
+    background-position: center;
+    color: #343333;
   }
 
-  .menu-open,
-  .menu-close {
+  .link {
+    border: 1px solid #fff;
+    background: #343333;
+  }
+
+  a.Interactable-Map-Button {
+    background-color: #343333;
+    color: #fff;
+  }
+
+  .features-controls button {
+    background: #343333;
+    color: #fff;
+  }
+
+  .menu-open {
     display: block;
     border: 0;
     background: transparent;
@@ -740,10 +967,6 @@ a.Interactable-Map-Button:focus-visible {
     margin: 10px;
     font-size: 22px;
     cursor: pointer;
-  }
-
-  .menu-close {
-    align-self: flex-end;
   }
 
   .menu-open {
