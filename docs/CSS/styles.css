@@ -49,22 +49,12 @@ body {
     url('Assets/BACKGROUND.png') no-repeat center center / cover;
 }
 
-nav {
+.header nav,
+header nav {
   display: flex;
   width: 100%;
   padding: 5px 24px;
   align-items: flex-start;
-}
-
-nav > a {
-  display: block;
-  flex-shrink: 0;
-}
-
-nav img {
-  display: block;
-  width: 150px;
-  height: auto;
 }
 
 .nav-links {
@@ -117,17 +107,6 @@ nav img {
     transform-origin: left;
   }
 
-.nav-links ul li a.home-icon-credit {
-  margin-left: 8px;
-  color: #ddd;
-  font-size: .65em;
-  font-weight: 400;
-}
-
-.nav-links ul li a.home-icon-credit::after {
-  display: none;
-}
-  
 .nav-links a.map-button {
  display: inline-flex;
  align-items: center;
@@ -151,7 +130,6 @@ nav img {
 .nav-links a.map-button.active {
   background-color: #fff;
   background-image: url("Assets/Pattern.jpg");
-  background-size:cover;
   background-position:center;
   background-size: 200% auto;
   color: #343333;
@@ -160,15 +138,6 @@ nav img {
 .nav-links a.map-button:focus-visible {
   outline: 2px solid #fff;
   outline-offset: 3px;
-}
-
-.homelogo {
-  display: inline-block;
-  height: auto;           
-  width: 35px;
-  margin-right: 4px;
-  filter: brightness(0) invert(1);
-  vertical-align: middle;
 }
 
 .content{
@@ -189,19 +158,7 @@ nav img {
   text-align: center;
 }
 
-.School .Paragraph1{
-  color:#F5F5F3
-}
 .School1 {
-  min-height: 100vh;
-  padding: 64px 10%;
-  background-color: #F5F5F3;
-  color: #343333;
-  display: grid;
-  place-items: center;
-}
-
-.School2 {
   min-height: 100vh;
   padding: 64px 10%;
   background-color: #F5F5F3;
@@ -255,8 +212,9 @@ nav img {
 }
 
 .School .Paragraph1 {
-  Font-size: 20px;
-  Font-weight: 10%;
+  color: #F5F5F3;
+  font-size: 20px;
+  font-weight: 400;
 }
 .content h1{
   font-size: 100px;
@@ -277,12 +235,12 @@ nav img {
   background: transparent;
   position: relative;
   cursor: pointer;
+  transition: background-color 1s, border-color 1s;
 }
 
 .link:hover{
-  border: 1px ;
+  border: 1px solid #fff;
   background: #343333;
-  transition: 1s;
 }
 
 .menu-open {
@@ -299,7 +257,7 @@ nav img {
   min-height: 100vh;
   padding: 64px 10%;
   background-color: #f5f5f3;
-  color: #F5F5F3;
+  color: #343333;
   text-align: center;
 }
 
@@ -360,13 +318,6 @@ nav img {
   text-align: center;
 }
 
-.school3-info img {
-  display: block;
-  width: 100%;
-  height: auto;
-  margin: 0 auto;
-}
-
 .school3-info h3 {
   margin: 10px 0;
   font-size: 18px;
@@ -392,7 +343,8 @@ nav img {
   line-height: 20px;
 }
 
-.Aboutmain1 h1, p {
+.Aboutmain1 h1,
+.Aboutmain1 p {
   color: #f5f5f3;
 }
 
@@ -437,13 +389,6 @@ nav img {
   margin-bottom: 250px;
   min-height:60px;
 }
-.about-card-info img {
-  display: block;
-  width: 100%;
-  height: auto;
-  margin: 0 auto;
-}
-
 .site-footer {
   padding: 48px 10% 20px;
   background: #1f1f1f;
@@ -658,25 +603,12 @@ a.Interactable-Map-Button {
 a.Interactable-Map-Button:hover,
 a.Interactable-Map-Button.active {
   background-color: #343333;
-  background-size:cover;
-  background-position:center;
-  background-size: 200% auto;
   color: #fff;
 }
 
 a.Interactable-Map-Button:focus-visible {
   outline: 2px solid #343333;
   outline-offset: 3px;}
-
-.Foot{
-  Background: #343434;
-}
-
-.about-page1 body {
-  min-height: 100vh;
-  background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
-    url('Assets/BACKGROUND.png') no-repeat center center / cover;
-}
 
 @media (max-width: 700px) {
   html.hero1-page {
@@ -696,7 +628,8 @@ a.Interactable-Map-Button:focus-visible {
     width: 100%;
   }
 
-  nav {
+  .header nav,
+  header nav {
     position: relative;
     z-index: 10;
     background-color: #1f1f1f;
@@ -797,7 +730,7 @@ a.Interactable-Map-Button:focus-visible {
     width: min(100%, 420px);
     min-height: 160px;
     position: relative;
-    margin: 28px auto 0;
+    margin: 20px auto 0;
     padding: 0;
     border: 0;
     overflow: hidden;
@@ -850,7 +783,7 @@ a.Interactable-Map-Button:focus-visible {
     min-height: calc(100vh - 60px);
     min-height: calc(100dvh - 60px);
     margin: 0;
-    padding: 24px 12px;
+    padding: 18px 12px;
     border: 0;
     border-radius: 24px;
     color: #fff;
@@ -866,7 +799,7 @@ a.Interactable-Map-Button:focus-visible {
 
   .Aboutmain1 > h1 {
     top: 0;
-    margin: 0 16px 16px;
+    margin: 0 16px 12px;
     color: #fff;
     font-size: clamp(42px, 12vw, 58px);
   }
@@ -895,10 +828,6 @@ a.Interactable-Map-Button:focus-visible {
     grid-template-columns: 1fr;
     width: 100%;
     gap: 16px;
-  }
-
-  .homelogo {
-    display: none;
   }
 
   .nav-links {
