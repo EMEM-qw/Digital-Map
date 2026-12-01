@@ -272,6 +272,53 @@ header nav {
   font-size: 16px;
 }
 
+.about-who-we-are {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.about-who-we-are > h1 {
+  font-size: 65px;
+  font-weight: bold;
+  line-height: 1.1;
+}
+
+.about-who-we-are-copy {
+  display: grid;
+  width: min(100%, 1200px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(48px, 8vw, 120px);
+  margin: 24px auto 0;
+  text-align: left;
+}
+
+.about-who-we-are-copy p {
+  margin: 0;
+  color: #343333;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.about-image-strips {
+  display: grid;
+  width: min(100%, 1100px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 48px;
+  margin: auto auto 0;
+  padding-top: 48px;
+}
+
+.about-image-placeholder {
+  display: block;
+  width: 90%;
+  aspect-ratio: 16 / 25;
+  border: 2px solid rgba(52, 51, 51, 0.18);
+  border-radius: 12px;
+  background: #fff;
+  object-fit: cover;
+}
+
 .school3-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -399,7 +446,7 @@ header nav {
 
 .about-secondary-content {
   display: flex;
-  width: min(100%, 800px);
+  width: min(100%, 700px);
   flex-direction: column;
   align-items: center;
   gap: 16px;
@@ -414,7 +461,7 @@ header nav {
 
 .about-story-card {
   display: flex;
-  width: 100%;
+  width: 130%;
   flex-direction: column;
   justify-content: center;
   gap: 16px;
@@ -425,9 +472,9 @@ header nav {
   border-radius: 8px;
 }
 
-.about-story-card h2 {
+.about-story-card h1 {
   color: #343333;
-  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
 }
 
 .about-story-card p {
@@ -448,65 +495,139 @@ header nav {
   color: #f5f5f3;
   font-size: 1rem;
   font-weight: 700;
+  position: relative;
+  top: 40px;
 }
 
 .about-color-boxes {
   display: grid;
   width: min(100%, 1200px);
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
+  gap: 30px;
 }
 
 .about-color-section {
   display: grid;
+  gap: 48px;
   min-height: 100vh;
   padding: 64px 10%;
   place-items: center;
   background-color: #343333;
 }
 
+.about-team-intro {
+  width: min(100%, 800px);
+  color: #f5f5f3;
+  text-align: center;
+}
+
+.about-team-intro h1 {
+  margin: 0 0 16px;
+  color: #f5f5f3;
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+}
+
+.about-team-intro p {
+  margin: 0;
+  color: #f5f5f3;
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  line-height: 1.6;
+}
+
 .about-color-box {
-  aspect-ratio: 1 / 1;
-  border-radius: 6px;
+  display: flex;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1.3;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 0 0 3px #fff, 0 8px 18px rgba(0, 0, 0, 0.28);
+}
+
+.about-color-inner {
+  display: flex;
+  position: absolute;
+  top: 12px;
+  left: 7.5%;
+  width: 85%;
+  height: auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px;
+  aspect-ratio: 15 / 10;
+  border: 2px solid #fff;
+  border-radius: 16px;
+  background: var(--box-accent);
+  text-align: center;
+}
+
+.about-color-info {
+  position: absolute;
+  right: 8px;
+  bottom: 10px;
+  left: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+}
+
+.about-color-name {
+  margin: 0;
+  color: #343333;
+  font-size: clamp(0.7rem, 2vw, 1.15rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.about-color-role {
+  margin: 0;
+  color: #343333;
+  font-size: clamp(0.65rem, 1.4vw, 0.9rem);
+  line-height: 1.2;
 }
 
 .about-color-box:nth-child(1) {
-  background: #dce8f2;
+  --box-accent: #26d7ae;
 }
 
 .about-color-box:nth-child(2) {
-  background: #e8e1f4;
+  --box-accent: #9b5de5;
 }
 
 .about-color-box:nth-child(3) {
-  background: #e4eee2;
+  --box-accent: #ff5a5f;
 }
 
 .about-color-box:nth-child(4) {
-  background: #f4e8d8;
+  --box-accent: #ff9f1c;
 }
 
 .about-color-box:nth-child(5) {
-  background: #f0d7dc;
+  --box-accent: #00a8e8;
 }
 
 .about-color-box:nth-child(6) {
-  background: #f2e7bd;
+  --box-accent: #a3d900;
 }
 
 .about-color-box:nth-child(7) {
-  background: #d3e2e8;
+  --box-accent: #ffc857;
 }
 
 .about-color-box:nth-child(8) {
-  background: #e6d9c8;
+  --box-accent: #f15bb5;
 }
 .about-color-box:nth-child(9) {
   grid-column: 2 / span 2;
   grid-row: 3;
   width: calc(50% - 10px);
   justify-self: center;
-  background: #e7a958;
+  --box-accent: #00bbf9;
 }
 
 .site-footer {
@@ -674,6 +795,7 @@ header nav {
 .feature-info {
     padding: 0;
     text-align: center;
+
 }
 
 .feature-info img {
@@ -692,6 +814,7 @@ header nav {
 .feature-info h3 {
     font-size: 18px;
     margin: 10px 0;
+    color: #343333;
 }
 
 .feature-info p {
@@ -730,7 +853,7 @@ a.Interactable-Map-Button:focus-visible {
   outline: 2px solid #343333;
   outline-offset: 3px;}
 
-@media (max-width: 700px) {
+@media (max-width: 600px) {
   html.hero1-page {
     background-color: #f5f5f3;
   }
@@ -823,6 +946,10 @@ a.Interactable-Map-Button:focus-visible {
     font-size: clamp(1.8rem, 6vw, 2rem);
   }
 
+  .about-who-we-are > h1 {
+    font-size: clamp(2rem, 8vw, 2.7rem);
+  }
+
   .School3 > p {
     font-size: clamp(0.9rem, 1vw, 2rem);
   }
@@ -875,6 +1002,14 @@ a.Interactable-Map-Button:focus-visible {
     top: 0;
   }
 
+ .about-color-info .about-color-name {
+    font-size: 15px;
+  }
+
+ .about-color-info .about-color-role {
+    font-size: 13px;
+  }
+
   .about-card-header {
     display: block;
     width: 100%;
@@ -892,6 +1027,9 @@ a.Interactable-Map-Button:focus-visible {
     object-fit: cover;
   }
 
+
+
+
   .about-cards-pagination {
     position: absolute;
     z-index: 2;
@@ -903,6 +1041,13 @@ a.Interactable-Map-Button:focus-visible {
     justify-content: center;
     gap: 8px;
   }
+
+  .about-who-we-are-copy p {
+  margin: 0;
+  color: #343333;
+  font-size: 16px;
+  line-height: 1.2;
+}
 
   .about-cards-pagination .swiper-pagination-bullet {
     width: 10px;
@@ -975,13 +1120,18 @@ a.Interactable-Map-Button:focus-visible {
   }
 
   .about-story-card {
+    width: 100%;
     aspect-ratio: auto;
     min-height: 200px;
     padding: 16px;
   }
 
-  .about-story-card h2 {
-    font-size: clamp(1.35rem, 6vw, 1.75rem);
+  .meet-team-box {
+    top: 0;
+  }
+
+  .about-story-card h1 {
+    font-size: clamp(2rem, 8vw, 2.7rem);
   }
 
   .about-story-card p {
@@ -992,7 +1142,11 @@ a.Interactable-Map-Button:focus-visible {
   .about-color-boxes {
     width: 100%;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
+    gap: 25px;
+  }
+
+  .about-color-box {
+    min-height: 0;
   }
 
   .about-color-box:nth-child(9) {
@@ -1011,6 +1165,29 @@ a.Interactable-Map-Button:focus-visible {
     grid-template-columns: 1fr;
     width: 100%;
     gap: 16px;
+  }
+
+  .about-image-strips {
+    width: 100%;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    padding-top: 32px;
+  }
+
+  .about-image-placeholder {
+  display: block;
+  width: 90%;
+  aspect-ratio: 7 / 25;
+  border: 2px solid rgba(52, 51, 51, 0.18);
+  border-radius: 12px;
+  background: #fff;
+  object-fit: cover;
+}
+
+  .about-who-we-are-copy {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-top: 20px;
   }
 
   .nav-links {
@@ -1089,4 +1266,72 @@ a.Interactable-Map-Button:focus-visible {
     text-align: left;
   }
   
+}
+
+@media (min-width: 601px) {
+  .about-story-card {
+    width: 100%;
+    min-height: 200px;
+    aspect-ratio: auto;
+  }
+
+  .meet-team-box {
+    top: 0;
+  }
+
+  .about-color-section {
+    gap: 32px;
+    padding: 48px 24px;
+  }
+
+  .about-color-boxes {
+    width: min(100%, 760px);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+  }
+
+  .about-color-box:nth-child(9) {
+    grid-column: 1 / span 2;
+    grid-row: auto;
+    width: calc(50% - 12px);
+  }
+
+  .about-who-we-are {
+    padding: 48px 24px;
+  }
+
+  .about-who-we-are-copy {
+    width: min(100%, 700px);
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-top: 20px;
+  }
+
+  .about-image-strips {
+    width: min(100%, 420px);
+    grid-template-columns: 1fr;
+    gap: 5px;
+    padding-top: 32px;
+  }
+}
+
+@media (min-width: 601px) and (max-width: 620px) {
+  .Hero1 header nav {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+}
+
+  .footer-nav {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+
+.footer-nav a {
+  width: fit-content;
+  color: #d3d3d0;
+  font-size: 0.9rem;
+  text-decoration: none;
+  text-align:center;
 }
