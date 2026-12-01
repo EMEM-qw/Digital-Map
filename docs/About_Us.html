@@ -1,19 +1,17 @@
 <!DOCTYPE html>
-<html>
+<html class="hero1-page">
 <head>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Campus Way - About Us</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css">
     <link rel="stylesheet" type="text/css" href="CSS/styles.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css">
     <script src="JS/navigation.js" defer></script>
 </head>
-<body>
+<body class="Hero1">
     <header>
         <nav>
             <div class="nav-links" id="navLinks">
-                <button class="menu-close" type="button" aria-label="Close navigation">
-                    <i class="fa-solid fa-circle-xmark" aria-hidden="true"></i>
-                </button>
                 <ul>
                     <li><a href="index.html">Home</a></li>
                     <li class="active"><a href="About_Us.html">About</a></li>
@@ -22,10 +20,60 @@
                 </ul>
                 <a class="map-button" href="Interactive_Map.html">Interactive Map</a>
             </div>
-            <button class="menu-open" type="button" aria-label="Open navigation" aria-expanded="false">
+            <button class="menu-open" type="button" aria-label="Toggle navigation" aria-expanded="false">
                 <i class="fa-solid fa-bars" aria-hidden="true"></i>
             </button>
         </nav>
     </header>
+    <Main class = Aboutmain1>
+        <h1 class="Aboutush1"> About us </h1>
+        <p> Welcome to CampusWay, where we believe your Wayfinding Sucess is key to better education.<br> where we believe that your Wayfinding Sucess is the key to a better education system system system<br> where we believe that your Wayfinding Sucess is the key to a better education system system system<br> where we believe that your Wayfinding Sucess is the key to a better education system system </p>
+    <div class="about-cards-swiper swiper" role="region" aria-label="About Us image gallery">
+        <div class="about-cards-grid swiper-wrapper">
+            <article class="about-card swiper-slide">
+                <div class="about-card-header"></div>
+            </article>
+            <article class="about-card swiper-slide">
+                <div class="about-card-header"></div>
+            </article>
+            <article class="about-card swiper-slide">
+                <div class="about-card-header"></div>
+            </article>
+        </div>
+    </div>
+    </Main>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+    <script>
+        (() => {
+            const mobileQuery = window.matchMedia("(max-width: 700px)");
+            let aboutCardsSwiper;
+
+            const syncAboutCardsSwiper = () => {
+                if (mobileQuery.matches && !aboutCardsSwiper) {
+                    aboutCardsSwiper = new Swiper(".about-cards-swiper", {
+                        slidesPerView: 1,
+                        centeredSlides: false,
+                        spaceBetween: 0,
+                        grabCursor: true,
+                        loop: true,
+                        autoplay: {
+                            delay: 3000,
+                            disableOnInteraction: false
+                        },
+                        keyboard: {
+                            enabled: true,
+                            onlyInViewport: true
+                        }
+                    });
+                } else if (!mobileQuery.matches && aboutCardsSwiper) {
+                    aboutCardsSwiper.destroy(true, true);
+                    aboutCardsSwiper = undefined;
+                }
+            };
+
+            syncAboutCardsSwiper();
+            mobileQuery.addEventListener("change", syncAboutCardsSwiper);
+        })();
+    </script>
 </body>
 </html>
