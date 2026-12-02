@@ -1,13 +1,11 @@
 const navLinks = document.getElementById("navLinks");
 const openMenuButton = document.querySelector(".menu-open");
-const closeMenuButton = document.querySelector(".menu-close");
+const menuIcon = openMenuButton.querySelector("i");
 
 openMenuButton.addEventListener("click", () => {
-  navLinks.classList.add("is-open");
-  openMenuButton.setAttribute("aria-expanded", "true");
-});
-
-closeMenuButton.addEventListener("click", () => {
-  navLinks.classList.remove("is-open");
-  openMenuButton.setAttribute("aria-expanded", "false");
+  const isOpen = navLinks.classList.toggle("is-open");
+  openMenuButton.setAttribute("aria-expanded", String(isOpen));
+  openMenuButton.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+  menuIcon.classList.toggle("fa-bars", !isOpen);
+  menuIcon.classList.toggle("fa-xmark", isOpen);
 });
