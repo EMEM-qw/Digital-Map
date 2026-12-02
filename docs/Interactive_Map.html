@@ -3,50 +3,260 @@
 <head>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Campus Way - Interactive Map</title>
-    <link rel="stylesheet" type="text/css" href="CSS/styles.css">
+    <link rel="stylesheet" type="text/css" href="CSS/Styles.css">
+    <link rel="stylesheet" type="text/css" href="CSS/Styles1.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css">
-    <script src="JS/navigation.js" defer></script>
+    <script src="JS/map-zoom.js" defer></script>
 </head>
-<body class="footer-at-bottom">
-    <section class ="header">
-        <nav>
-            <div class="nav-links" id="navLinks">
-                <ul>
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="About_Us.html">About</a></li>
-                    <li><a href="Methodology.html">Methodology</a></li>
-                    <li><a href="facilities.html">Facilities</a></li>
-                </ul>
-            </div>
-            <a class="map-button active" href="Interactive_Map.html" aria-current="page">Interactive Map</a>
-            <button class="menu-open" type="button" aria-label="Toggle navigation" aria-expanded="false">
-                <i class="fa-solid fa-bars" aria-hidden="true"></i>
+<body class="interactive-map-page">
+<!-- ------ Section Header ------ -->
+<section class="interactive-map-section">
+<div class="Box">
+    <button class="menu-option" type="button" aria-label="More" title="More">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+    </button>
+    <button class="menu-option menu-square" type="button" aria-label="Facility Directory" title="Facility Directory" data-panel="buildings">
+        <i class="fa-regular fa-building" aria-hidden="true"></i>
+    </button>
+    <button class="menu-option menu-square" type="button" aria-label="Legend" title="Legend" data-panel="map-info">
+        <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+    </button>
+    <button class="menu-option menu-square" type="button" aria-label="Frequently visited" title="Frequently visited" data-panel="frequent">
+        <i class="fa-solid fa-person-running" aria-hidden="true"></i>
+    </button>
+    <hr class="menu-divider" aria-hidden="true">
+    <a class="menu-option" href="index.html" aria-label="Return to home" title="Return to home">
+        <img src="CSS/Assets/return.png" alt="" aria-hidden="true">
+    </a>
+</div>
+
+<div class="container">
+    <div class="map-viewport" aria-label="Map viewport">
+        <div class="map-content" id="mapContent"></div>
+    </div>
+    <form action="https://www.google.com/search" class="search-bar" method="get" target="_blank">
+        <input type="text" placeholder="Search anything!" name="q">
+        <button type="submit"><img src="CSS/Assets/Searchb.svg"></button>
+    </form>
+    <div class="map-controls">
+        <div class="zoom-controls" role="group" aria-label="Map zoom controls">
+            <button class="zoom-button" type="button" data-zoom="-1" aria-label="Zoom out" title="Zoom out">
+                <i class="fa-solid fa-minus" aria-hidden="true"></i>
             </button>
-        </nav>
-   </section>
-    <hr>
-    <footer class="site-footer">
-        <div class="footer-content">
-            <div class="footer-brand">
-                <h2>CampusWay</h2>
-                <p>Explore your campus with confidence.</p>
-            </div>
-            <nav class="footer-nav" aria-label="Footer navigation">
-                <h2>Quick links</h2>
-                <a href="index.html">Home</a>
-                <a href="About_Us.html">About</a>
-                <a href="Methodology.html">Methodology</a>
-                <a href="facilities.html">Facilities</a>
-                <a href="Interactive_Map.html">Interactive Map</a>
-            </nav>
-            <div class="footer-contact">
-                <h2>Contact</h2>
-                <p>Email: CampusWay@gmail.com</p>
-                <p>Location: Feu Roosevelt Marikina</p>
-                <p>Social media: Official CampusWayFEUR</p>
-            </div>
+            <output class="zoom-level" aria-live="polite">100%</output>
+            <button class="zoom-button" type="button" data-zoom="1" aria-label="Zoom in" title="Zoom in">
+                <i class="fa-solid fa-plus" aria-hidden="true"></i>
+            </button>
         </div>
-        <p class="footer-copyright">&copy; 2026 CampusWay. All rights reserved.</p>
-    </footer>
+        <div class="floor-controls">
+            <select class="floor-select" id="floorSelect" aria-label="Select floor" title="Select floor">
+                <option value="1">1F</option>
+                <option value="2">2F</option>
+                <option value="3">3F</option>
+                <option value="4">4F</option>
+                <option value="5">5F</option>
+                <option value="6">6F</option>
+            </select>
+        </div>
+    </div>
+</div>
+</section>
+<aside class="map-panel" id="mapPanel" hidden>
+
+    <div class="panel-header">
+        <h2 id="panelTitle">Building Directory</h2>
+
+        <button type="button" id="closePanel" aria-label="Close panel">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+
+    <!-- BUILDING DIRECTORY -->
+    <section class="panel-content" id="buildingsPanel" hidden>
+        <h3>Buildings</h3>
+        <p>Browse the buildings within the campus.</p>
+
+        <div class="panel-list">
+            <!-- Add your actual building names here -->
+            <div class="panel-item">Building 1</div>
+            <div class="panel-item">Building 2</div>
+            <div class="panel-item">Building 3</div>
+        </div>
+
+        <hr>
+
+        <h3>Facilities</h3>
+        <p>Browse available campus facilities.</p>
+    </section>
+
+    <!-- MAP INFORMATION -->
+    <section class="panel-content" id="mapInfoPanel" hidden>
+        <h3>About the Map</h3>
+        <p>
+            CampusWay is an interactive digital map designed
+            to help visitors navigate FEU Roosevelt – Marikina.
+        </p>
+
+        <h3>How to Navigate</h3>
+        <ul>
+            <li>Use the zoom controls to adjust the map.</li>
+            <li>Select a floor to view its layout.</li>
+            <li>Click a location to view more information.</li>
+        </ul>
+    </section>
+
+    <!-- FREQUENTLY VISITED -->
+    <section class="panel-content" id="frequentPanel" hidden>
+        <h3>Frequently Visited</h3>
+        <p>Explore commonly accessed campus locations.</p>
+
+        <div class="panel-list">
+            <!-- Add actual locations when finalized -->
+        </div>
+    </section>
+
+</aside>
+<aside class="main-menu" id="mainMenu" hidden>
+
+    <div class="main-menu-header">
+        <h2>CampusWay</h2>
+
+        <button type="button" id="closeMainMenu">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+
+    <hr>
+
+    <nav class="main-menu-links">
+        <a href="index.html">
+            <i class="fa-solid fa-house"></i>
+            Home
+        </a>
+
+        <a href="#">
+            <i class="fa-solid fa-circle-info"></i>
+            About CampusWay
+        </a>
+
+        <a href="#">
+            <i class="fa-solid fa-book-open"></i>
+            How to Use
+        </a>
+
+        <a href="#">
+            <i class="fa-solid fa-comment"></i>
+            Feedback
+        </a>
+
+        <a href="#">
+            <i class="fa-solid fa-circle-question"></i>
+            Help & Support
+        </a>
+    </nav>
+
+    <div class="main-menu-footer">
+        <p>CampusWay</p>
+        <small>FEU Roosevelt – Marikina</small>
+    </div>
+
+</aside>
+<!-- ------ Js Header ------ -->
+ <script>
+    const panel = document.getElementById("mapPanel");
+const title = document.getElementById("panelTitle");
+const closeButton = document.getElementById("closePanel");
+
+const panelButtons = document.querySelectorAll("[data-panel]");
+
+const panelContents = {
+    buildings: {
+        title: "Building Directory",
+        element: document.getElementById("buildingsPanel")
+    },
+
+    "map-info": {
+        title: "Map Information",
+        element: document.getElementById("mapInfoPanel")
+    },
+
+    frequent: {
+        title: "Frequently Visited",
+        element: document.getElementById("frequentPanel")
+    }
+};
+
+function closePanel() {
+    panel.hidden = true;
+
+    panelButtons.forEach(button => {
+        button.setAttribute("aria-expanded", "false");
+    });
+}
+
+panelButtons.forEach(button => {
+
+    button.setAttribute("aria-expanded", "false");
+
+    button.addEventListener("click", () => {
+
+        const selected = panelContents[button.dataset.panel];
+
+        if (!selected) return;
+
+        const alreadyOpen =
+            !panel.hidden &&
+            button.getAttribute("aria-expanded") === "true";
+
+        if (alreadyOpen) {
+            closePanel();
+            return;
+        }
+
+        Object.values(panelContents).forEach(item => {
+            item.element.hidden = true;
+        });
+
+        selected.element.hidden = false;
+        title.textContent = selected.title;
+
+        panel.hidden = false;
+
+        panelButtons.forEach(item => {
+            item.setAttribute("aria-expanded", "false");
+        });
+
+        button.setAttribute("aria-expanded", "true");
+    });
+
+});
+
+closeButton.addEventListener("click", closePanel);
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        closePanel();
+    }
+});
+ </script>
+ <script>
+const menuButton = document.querySelector(
+    '.Box .menu-option[aria-label="More"]'
+);
+
+const sidebar = document.querySelector('.Box');
+const mainMenu = document.getElementById('mainMenu');
+const closeMainMenu = document.getElementById('closeMainMenu');
+
+menuButton.addEventListener('click', () => {
+    sidebar.hidden = true;
+    mainMenu.hidden = false;
+});
+
+closeMainMenu.addEventListener('click', () => {
+    mainMenu.hidden = true;
+    sidebar.hidden = false;
+});
+</script>
 </body>
 </html>
