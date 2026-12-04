@@ -3,7 +3,7 @@
 <head>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Campus Way - Interactive Map</title>
-    <link rel="stylesheet" type="text/css" href="CSS/Styles.css">
+    <link rel="stylesheet" type="text/css" href="CSS/styles.css">
     <link rel="stylesheet" type="text/css" href="CSS/Styles1.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css">
     <script src="JS/map-zoom.js" defer></script>
@@ -78,15 +78,27 @@
 
         <div class="panel-list">
             <!-- Add your actual building names here -->
-            <div class="panel-item">Building 1</div>
-            <div class="panel-item">Building 2</div>
-            <div class="panel-item">Building 3</div>
+            <div class="panel-item">New Building</div>
+            <div class="panel-item">Old Building</div>
+            <div class="panel-item">Gymnasium</div>
         </div>
 
         <hr>
 
         <h3>Facilities</h3>
         <p>Browse available campus facilities.</p>
+    
+            <div class="panel-list">
+                <!-- Add your actual facility names here -->
+                <div class="panel-item">New Canteen</div>
+                <div class="panel-item">Old Canteen</div>
+                <div class="panel-item">Alfresco</div>
+                <div class="panel-item">Library</div>
+                <div class="panel-item">Clinic</div>
+                <div class="panel-item">Guidance Office</div>
+                <div class="panel-item">Registrar</div>
+                <div class="panel-item">Principal's Office</div>
+            </div>
     </section>
 
     <!-- MAP INFORMATION -->
@@ -106,15 +118,42 @@
     </section>
 
     <!-- FREQUENTLY VISITED -->
-    <section class="panel-content" id="frequentPanel" hidden>
-        <h3>Frequently Visited</h3>
-        <p>Explore commonly accessed campus locations.</p>
+   <section class="panel-content" id="frequentPanel" hidden>
+    <h3>Frequently Visited</h3>
+    <p>Explore commonly accessed campus locations.</p>
 
-        <div class="panel-list">
-            <!-- Add actual locations when finalized -->
+    <div class="frequent-grid">
+
+        <div class="frequent-card">
+            <span>Library</span>
+            <img src="CSS/Assets/AR.png" alt="Library">
         </div>
-    </section>
 
+        <div class="frequent-card">
+            <span>New Canteen</span>
+            <img src="CSS/Assets/AR.png" alt="New Canteen">
+        </div>
+
+        <div class="frequent-card">
+            <span>Old Canteen</span>
+            <img src="CSS/Assets/AR.png" alt="Old Canteen">
+        </div>
+
+        <div class="frequent-card">
+            <span>Registrar</span>
+            <img src="CSS/Assets/AR.png" alt="Registrar">
+        </div>
+                <div class="frequent-card">
+            <span>School Supplies</span>
+            <img src="CSS/Assets/AR.png" alt="School Supplies">
+        </div>
+                <div class="frequent-card">
+            <span>BookStore</span>
+            <img src="CSS/Assets/AR.png" alt="BookStore">
+        </div>
+
+    </div>
+</section>
 </aside>
 <aside class="main-menu" id="mainMenu" hidden>
 
@@ -134,22 +173,22 @@
             Home
         </a>
 
-        <a href="#">
+        <a href="About_Us.html">
             <i class="fa-solid fa-circle-info"></i>
             About CampusWay
         </a>
 
-        <a href="#">
+        <a href="#" id="howToUseButton">
             <i class="fa-solid fa-book-open"></i>
             How to Use
         </a>
 
-        <a href="#">
+        <a href="#" id="feedbackButton">
             <i class="fa-solid fa-comment"></i>
             Feedback
         </a>
 
-        <a href="#">
+        <a href="#" id="helpSupportButton"> 
             <i class="fa-solid fa-circle-question"></i>
             Help & Support
         </a>
@@ -161,7 +200,117 @@
     </div>
 
 </aside>
+<div class="help-modal-overlay" id="howToUseModal" hidden>
+    <div class="help-modal how-to-modal">
+        <div class="help-modal-header">
+            <h2>How to Use</h2>
+            <button type="button" id="closeHowToUseModal" aria-label="Close">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div class="help-modal-content">
+            <h3>Explore the campus map</h3>
+            <ul>
+                <li>Use the search bar to look up a place.</li>
+                <li>Use the plus and minus controls to zoom in and out.</li>
+                <li>Select a floor to view that level of the campus.</li>
+                <li>Use the sidebar icons to open the building directory, map information, and frequently visited places.</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- HELP & SUPPORT MODAL -->
+<div class="help-modal-overlay" id="helpModal" hidden>
+
+    <div class="help-modal">
+
+        <div class="help-modal-header">
+            <h2>Help & Support</h2>
+
+            <button type="button" id="closeHelpModal" aria-label="Close">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div class="help-modal-content">
+            <h3>How can we help you?</h3>
+
+            <p>
+                Welcome to CampusWay Help & Support.
+                Seek assistance to the nearby Researcher/Research conductor for any inquiries or concerns regarding the interactive map.
+            </p>
+
+            <p>
+                More information and support resources will be
+                available soon.
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+<div class="help-modal-overlay" id="feedbackModal" hidden>
+
+        <div class="help-modal">
+
+
+        <div class="help-modal-header">
+            <h2>Feedback</h2>
+
+            <button type="button" id="closeFeedbackModal" aria-label="Close">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div class="help-modal-content">
+            <p>
+                To share feedback or suggestions, email
+                <a href="mailto:CampusWay@gmail.com">CampusWay@gmail.com</a>.
+            </p>
+        </div>
+
+    </div>
+
+</div>
 <!-- ------ Js Header ------ -->
+ <script>
+const menuModals = [
+    { trigger: "howToUseButton", modal: "howToUseModal", close: "closeHowToUseModal" },
+    { trigger: "feedbackButton", modal: "feedbackModal", close: "closeFeedbackModal" },
+    { trigger: "helpSupportButton", modal: "helpModal", close: "closeHelpModal" }
+];
+
+menuModals.forEach(({ trigger, modal, close }) => {
+    const triggerElement = document.getElementById(trigger);
+    const modalElement = document.getElementById(modal);
+    const closeElement = document.getElementById(close);
+
+    triggerElement.addEventListener("click", (event) => {
+        event.preventDefault();
+        modalElement.hidden = false;
+    });
+
+    closeElement.addEventListener("click", () => {
+        modalElement.hidden = true;
+    });
+
+    modalElement.addEventListener("click", (event) => {
+        if (event.target === modalElement) {
+            modalElement.hidden = true;
+        }
+    });
+});
+
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+        menuModals.forEach(({ modal }) => {
+            document.getElementById(modal).hidden = true;
+        });
+    }
+});
+</script>
  <script>
     const panel = document.getElementById("mapPanel");
 const title = document.getElementById("panelTitle");
