@@ -8,6 +8,11 @@
     font-weight: 600;
 }
 
+.interactive-map-page i::before {
+    font-family: inherit;
+    font-weight: inherit;
+}
+
 body.interactive-map-page {
     background: #f5f5f3;
 }
@@ -567,9 +572,9 @@ body.interactive-map-page {
     }
 
     .map-content {
-        inset: 0;
+        inset: -10%;
         background-color: #b6eaf3;
-        background-size: contain;
+        background-size: cover;
     }
 
     .search-bar {
