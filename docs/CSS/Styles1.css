@@ -503,7 +503,7 @@ body.interactive-map-page {
     font-size: 11px;
 }
 
-@media (max-width: 700px) {
+@media (max-width: 767px) {
     .main-menu {
         display: flex;
         position: fixed;
@@ -521,7 +521,7 @@ body.interactive-map-page {
     }
 }
 
-@media (max-width: 700px) {
+@media (max-width: 767px) {
     html {
         scrollbar-gutter: auto;
     }
@@ -587,6 +587,11 @@ body.interactive-map-page {
         height: auto;
     }
 
+    .zoom-button,
+    .floor-select {
+        touch-action: manipulation;
+    }
+
     .floor-controls {
         width: 36px;
         height: 28px;
@@ -601,11 +606,12 @@ body.interactive-map-page {
         -webkit-appearance: none;
         appearance: none;
         background-image: none;
-        font-size: 10px;
+        font-size: 16px;
         text-align: center;
+        text-align-last: center;
     }
 }
-@media (max-width: 700px) {
+@media (max-width: 767px) {
     .map-panel {
         top: auto;
         bottom: 0;
