@@ -73,11 +73,19 @@ body.interactive-map-page {
     position: absolute;
     inset: 0;
     overflow: hidden;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+}
+
+.map-viewport.is-panning {
+    cursor: grabbing;
 }
 
 .map-content {
     position: absolute;
-    inset: 0;
+    inset: -10%;
+    background: url("Assets/Background2.jpg") center / cover no-repeat;
     transform: scale(1);
     transform-origin: center;
 }
