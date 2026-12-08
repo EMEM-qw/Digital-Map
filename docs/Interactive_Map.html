@@ -1,562 +1,796 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Campus Way - Interactive Map</title>
-    <link rel="stylesheet" type="text/css" href="CSS/Styles.css">
-    <link rel="stylesheet" type="text/css" href="CSS/Styles1.css">
-    <link rel="stylesheet"
-href="https://cdn.jsdelivr.net/npm/pannellum@2.5.7/build/pannellum.css">
-    <link rel=icon type="image/png" href="CSS/Assets/FAVICON..png">
-<script
-src="https://cdn.jsdelivr.net/npm/pannellum@2.5.7/build/pannellum.js">
-</script>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css">
-    <script src="JS/map-zoom.js" defer></script>
-</head>
-<body class="interactive-map-page">
-<!-- ------ Section Header ------ -->
-<section class="interactive-map-section">
-<div class="Box">
-    <button class="menu-option" type="button" aria-label="More" title="More">
-        <i class="fa-solid fa-bars" aria-hidden="true"></i>
-    </button>
-    <button class="menu-option menu-square" type="button" aria-label="Facility Directory" title="Facility Directory" data-panel="buildings">
-        <i class="fa-regular fa-building" aria-hidden="true"></i>
-    </button>
-    <button class="menu-option menu-square" type="button" aria-label="Legend" title="Legend" data-panel="map-info">
-        <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
-    </button>
-    <button class="menu-option menu-square" type="button" aria-label="Frequently visited" title="Frequently visited" data-panel="frequent">
-        <i class="fa-solid fa-person-running" aria-hidden="true"></i>
-    </button>
-    <hr class="menu-divider" aria-hidden="true">
-    <a class="menu-option" href="index.html" aria-label="Return to home" title="Return to home">
-        <img src="CSS/Assets/return.png" alt="" aria-hidden="true">
-    </a>
-</div>
-
-<div class="container">
-    <div class="map-viewport" aria-label="Map viewport">
-        <div class="map-content" id="mapContent">
-            <button class="map-marker library"
-                    type="button"
-                    aria-label="Open 360 view of the Library"
-                    data-location="Library"
-                    data-panorama="CSS/Assets/PANORAMA_CANTEENOLD.jpg">
-                <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
-            </button>
-            <button class="map-marker registrar"
-                    type="button"
-                    aria-label="Open 360 view of the Registrar"
-                    data-location="Registrar"
-                    data-panorama="CSS/Assets/360.png">
-                <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
-            </button>
-            <button class="map-marker clinic"
-                    type="button"
-                    aria-label="Open 360 view of the Clinic"
-                    data-location="Clinic"
-                    data-panorama="CSS/Assets/clinic360.jpg">
-                <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
-            </button>
-        </div>
-    </div>
-    <form action="https://www.google.com/search" class="search-bar" method="get" target="_blank">
-        <input type="text" placeholder="Search anything!" name="q">
-        <button type="submit"><img src="CSS/Assets/Searchb.svg"></button>
-    </form>
-    <div class="map-controls">
-        <div class="zoom-controls" role="group" aria-label="Map zoom controls">
-            <button class="zoom-button" type="button" data-zoom="-1" aria-label="Zoom out" title="Zoom out">
-                <i class="fa-solid fa-minus" aria-hidden="true"></i>
-            </button>
-            <output class="zoom-level" aria-live="polite">100%</output>
-            <button class="zoom-button" type="button" data-zoom="1" aria-label="Zoom in" title="Zoom in">
-                <i class="fa-solid fa-plus" aria-hidden="true"></i>
-            </button>
-        </div>
-        <div class="floor-controls">
-            <select class="floor-select" id="floorSelect" aria-label="Select floor" title="Select floor">
-                <option value="1">1F</option>
-                <option value="2">2F</option>
-                <option value="3">3F</option>
-                <option value="4">4F</option>
-                <option value="5">5F</option>
-                <option value="6">6F</option>
-            </select>
-        </div>
-    </div>
-</div>
-</section>
-<aside class="map-panel" id="mapPanel" hidden>
-
-    <div class="panel-header">
-        <h2 id="panelTitle">Building Directory</h2>
-
-        <button type="button" id="closePanel" aria-label="Close panel">
-            <i class="fa-solid fa-xmark"></i>
-        </button>
-    </div>
-
-    <section class="panel-content" id="buildingsPanel" hidden>
-        <h3>Buildings</h3>
-        <p>Browse the buildings within the campus.</p>
-
-        <div class="panel-list">
-            <div class="panel-item">New Building</div>
-            <div class="panel-item">Old Building</div>
-            <div class="panel-item">Gymnasium</div>
-        </div>
-
-        <hr>
-
-        <h3>Facilities</h3>
-        <p>Browse available campus facilities.</p>
-    
-            <div class="panel-list">
-                <div class="panel-item">New Canteen</div>
-                <div class="panel-item">Old Canteen</div>
-                <div class="panel-item">Alfresco</div>
-                <div class="panel-item">Library</div>
-                <div class="panel-item">Clinic</div>
-                <div class="panel-item">Guidance Office</div>
-                <div class="panel-item">Registrar</div>
-                <div class="panel-item">Principal's Office</div>
-            </div>
-    </section>
-
-    <section class="panel-content" id="mapInfoPanel" hidden>
-        <h3>About the Map</h3>
-        <p>
-            CampusWay is an interactive digital map designed
-            to help visitors navigate FEU Roosevelt – Marikina.
-        </p>
-
-        <h3>How to Navigate</h3>
-        <ul>
-            <li>Use the zoom controls to adjust the map.</li>
-            <li>Select a floor to view its layout.</li>
-            <li>Click a location to view more information.</li>
-        </ul>
-    </section>
-
-   <section class="panel-content" id="frequentPanel" hidden>
-    <h3>Frequently Visited</h3>
-    <p>Explore commonly accessed campus locations.</p>
-
-    <div class="frequent-grid">
-
-        <div class="frequent-card">
-            <span>Library</span>
-            <img src="CSS/Assets/AR.png" alt="Library">
-        </div>
-
-        <div class="frequent-card">
-            <span>New Canteen</span>
-            <img src="CSS/Assets/AR.png" alt="New Canteen">
-        </div>
-
-        <div class="frequent-card">
-            <span>Old Canteen</span>
-            <img src="CSS/Assets/AR.png" alt="Old Canteen">
-        </div>
-
-        <div class="frequent-card">
-            <span>Registrar</span>
-            <img src="CSS/Assets/AR.png" alt="Registrar">
-        </div>
-                <div class="frequent-card">
-            <span>School Supplies</span>
-            <img src="CSS/Assets/AR.png" alt="School Supplies">
-        </div>
-                <div class="frequent-card">
-            <span>BookStore</span>
-            <img src="CSS/Assets/AR.png" alt="BookStore">
-        </div>
-        
-    </div>
-</section>
-</aside>
-<aside class="main-menu" id="mainMenu" hidden>
-
-    <div class="main-menu-header">
-        <h2>CampusWay</h2>
-
-        <button type="button" id="closeMainMenu">
-            <i class="fa-solid fa-xmark"></i>
-        </button>
-    </div>
-
-    <hr>
-
-    <nav class="main-menu-links">
-        <a href="index.html">
-            <i class="fa-solid fa-house"></i>
-            Home
-        </a>
-
-        <a href="About_Us.html">
-            <i class="fa-solid fa-circle-info"></i>
-            About CampusWay
-        </a>
-
-        <a href="#" id="howToUseButton">
-            <i class="fa-solid fa-book-open"></i>
-            How to Use
-        </a>
-
-        <a href="#" id="feedbackButton">
-            <i class="fa-solid fa-comment"></i>
-            Feedback
-        </a>
-
-        <a href="#" id="helpSupportButton"> 
-            <i class="fa-solid fa-circle-question"></i>
-            Help & Support
-        </a>
-    </nav>
-
-    <div class="main-menu-footer">
-        <p>CampusWay</p>
-        <small>FEU Roosevelt – Marikina</small>
-    </div>
-
-</aside>
-<div class="help-modal-overlay" id="howToUseModal" hidden>
-    <div class="help-modal how-to-modal">
-        <div class="help-modal-header">
-            <h2>How to Use</h2>
-            <button type="button" id="closeHowToUseModal" aria-label="Close">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-        </div>
-        <div class="help-modal-content">
-            <h3>Explore the campus map</h3>
-            <ul>
-                <li>Use the search bar to look up a place.</li>
-                <li>Use the plus and minus controls to zoom in and out.</li>
-                <li>Select a floor to view that level of the campus.</li>
-                <li>Use the sidebar icons to open the building directory, map information, and frequently visited places.</li>
-            </ul>
-        </div>
-    </div>
-</div>
-
-<!-- HELP & SUPPORT MODAL -->
-<div class="help-modal-overlay" id="helpModal" hidden>
-
-    <div class="help-modal">
-
-        <div class="help-modal-header">
-            <h2>Help & Support</h2>
-
-            <button type="button" id="closeHelpModal" aria-label="Close">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-        </div>
-
-        <div class="help-modal-content">
-            <h3>How can we help you?</h3>
-
-            <p>
-                Welcome to CampusWay Help & Support.
-                Seek assistance to the nearby Researcher/Research conductor for any inquiries or concerns regarding the interactive map.
-            </p>
-
-            <p>
-                More information and support resources will be
-                available soon.
-            </p>
-        </div>
-
-    </div>
-
-</div>
-
-<div class="help-modal-overlay" id="feedbackModal" hidden>
-
-        <div class="help-modal">
-
-
-        <div class="help-modal-header">
-            <h2>Feedback</h2>
-
-            <button type="button" id="closeFeedbackModal" aria-label="Close">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-        </div>
-
-        <div class="help-modal-content">
-            <p>
-                To share feedback or suggestions, email
-                <a href="mailto:CampusWay@gmail.com">CampusWay@gmail.com</a>.
-            </p>
-        </div>
-
-    </div>
-
-</div>
-<!-- ------ Js Header ------ -->
- <!-- PANORAMA VIEWER -->
-
-<div class="panorama-overlay"
-     id="viewerModal"
-     role="dialog"
-     aria-modal="true"
-     aria-labelledby="placeTitle"
-     tabindex="-1"
-     hidden>
-
-    <div class="panorama-panel">
-
-        <div class="panorama-header">
-
-            <h2 id="placeTitle">
-                360° View
-            </h2>
-
-            <button type="button"
-                    id="closeViewer">
-
-                <i class="fa-solid fa-xmark"></i>
-
-            </button>
-
-        </div>
-
-        <div id="panorama"></div>
-
-    </div>
-
-</div>
- <script>
-const menuModals = [
-    { trigger: "howToUseButton", modal: "howToUseModal", close: "closeHowToUseModal" },
-    { trigger: "feedbackButton", modal: "feedbackModal", close: "closeFeedbackModal" },
-    { trigger: "helpSupportButton", modal: "helpModal", close: "closeHelpModal" }
-];
-
-menuModals.forEach(({ trigger, modal, close }) => {
-    const triggerElement = document.getElementById(trigger);
-    const modalElement = document.getElementById(modal);
-    const closeElement = document.getElementById(close);
-
-    triggerElement.addEventListener("click", (event) => {
-        event.preventDefault();
-        modalElement.hidden = false;
-    });
-
-    closeElement.addEventListener("click", () => {
-        modalElement.hidden = true;
-    });
-
-    modalElement.addEventListener("click", (event) => {
-        if (event.target === modalElement) {
-            modalElement.hidden = true;
-        }
-    });
-});
-
-document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-        menuModals.forEach(({ modal }) => {
-            document.getElementById(modal).hidden = true;
-        });
-    }
-});
-</script>
-<script>
-const panoramaModal = document.getElementById('viewerModal');
-const closeViewer = document.getElementById('closeViewer');
-const placeTitle = document.getElementById('placeTitle');
-const panoramaContainer = document.getElementById('panorama');
-
-let panoramaViewer = null;
-
-function closePanorama() {
-    panoramaModal.hidden = true;
-    closeViewer.blur();
-
-    if (panoramaViewer) {
-        panoramaViewer.destroy();
-        panoramaViewer = null;
-    }
-
-    panoramaContainer.replaceChildren();
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "JetBrains Mono", monospace;
+    font-weight: 600;
 }
 
-function showPanoramaError(locationName) {
-    panoramaContainer.replaceChildren();
-
-    const message = document.createElement('p');
-    message.style.cssText =
-        'color:white;display:grid;place-items:center;height:100%;padding:24px;text-align:center;';
-    message.textContent =
-        `The 360° view for ${locationName} could not be loaded. Check the panorama image and internet connection.`;
-    panoramaContainer.appendChild(message);
+.interactive-map-page i::before {
+    font-family: inherit;
+    font-weight: inherit;
 }
 
-document.querySelectorAll('.map-marker').forEach(marker => {
-    marker.addEventListener('click', () => {
-        const locationName = marker.dataset.location;
-        const panoramaSource = marker.dataset.panorama;
-
-        if (panoramaViewer) {
-            panoramaViewer.destroy();
-            panoramaViewer = null;
-        }
-
-        panoramaContainer.replaceChildren();
-        placeTitle.textContent = locationName;
-        panoramaModal.hidden = false;
-
-        if (typeof window.pannellum === 'undefined') {
-            showPanoramaError(locationName);
-            return;
-        }
-
-        requestAnimationFrame(() => {
-            try {
-                panoramaViewer = pannellum.viewer('panorama', {
-                    type: 'equirectangular',
-                    panorama: panoramaSource,
-                    autoLoad: true,
-                    showZoomCtrl: true,
-                    showFullscreenCtrl: true,
-                    compass: true,
-                    hfov: 100,
-                    minHfov: 40,
-                    maxHfov: 120,
-                    onError: () => showPanoramaError(locationName)
-                });
-            } catch (error) {
-                console.error('Panellum viewer could not start:', error);
-                showPanoramaError(locationName);
-            }
-        });
-    });
-});
-
-closeViewer.addEventListener('click', closePanorama);
-
-panoramaModal.addEventListener('click', event => {
-    if (event.target === panoramaModal) {
-        closePanorama();
-    }
-});
-
-document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && !panoramaModal.hidden) {
-        closePanorama();
-    }
-});
-</script>
- <script>
-    const panel = document.getElementById("mapPanel");
-const title = document.getElementById("panelTitle");
-const closeButton = document.getElementById("closePanel");
-
-const panelButtons = document.querySelectorAll("[data-panel]");
-
-const panelContents = {
-    buildings: {
-        title: "Building Directory",
-        element: document.getElementById("buildingsPanel")
-    },
-
-    "map-info": {
-        title: "Map Information",
-        element: document.getElementById("mapInfoPanel")
-    },
-
-    frequent: {
-        title: "Frequently Visited",
-        element: document.getElementById("frequentPanel")
-    }
-};
-
-function closePanel() {
-    panel.hidden = true;
-
-    panelButtons.forEach(button => {
-        button.setAttribute("aria-expanded", "false");
-    });
+body.interactive-map-page {
+    background: #f5f5f3;
 }
 
-panelButtons.forEach(button => {
-
-    button.setAttribute("aria-expanded", "false");
-
-    button.addEventListener("click", () => {
-
-        const selected = panelContents[button.dataset.panel];
-
-        if (!selected) return;
-
-        const alreadyOpen =
-            !panel.hidden &&
-            button.getAttribute("aria-expanded") === "true";
-
-        if (alreadyOpen) {
-            closePanel();
-            return;
-        }
-
-        Object.values(panelContents).forEach(item => {
-            item.element.hidden = true;
-        });
-
-        selected.element.hidden = false;
-        title.textContent = selected.title;
-
-        panel.hidden = false;
-
-        panelButtons.forEach(item => {
-            item.setAttribute("aria-expanded", "false");
-        });
-
-        button.setAttribute("aria-expanded", "true");
-    });
-
-});
-
-closeButton.addEventListener("click", closePanel);
-
-document.addEventListener("keydown", event => {
-    if (event.key === "Escape") {
-        closePanel();
-    }
-});
- </script>
- <script>
-const menuButton = document.querySelector(
-    '.Box .menu-option[aria-label="More"]'
-);
-
-const sidebar = document.querySelector('.Box');
-const mainMenu = document.getElementById('mainMenu');
-const closeMainMenu = document.getElementById('closeMainMenu');
-
-function closeMainMenuAndRestoreSidebar() {
-    mainMenu.hidden = true;
-    sidebar.hidden = false;
+.interactive-map-section {
+    display: flex;
+    min-height: 100vh;
 }
 
-menuButton.addEventListener('click', () => {
-    sidebar.hidden = true;
-    mainMenu.hidden = false;
-});
+.Box {
+    border: 1px solid #151515;
+    padding: 1rem 0.25rem;
+    width: 75px;
+    flex: 0 0 75px;
+    min-height: 100vh;
+    background-color: #151515;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+}
 
-closeMainMenu.addEventListener('click', closeMainMenuAndRestoreSidebar);
+.menu-option {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
 
-mainMenu.querySelectorAll('.main-menu-links a').forEach(link => {
-    link.addEventListener('click', () => {
-        if (window.matchMedia('(max-width: 767px)').matches) {
-            closeMainMenuAndRestoreSidebar();
-        }
-    });
-});
-</script>
-</body>
-</html>
+.menu-option:hover,
+.menu-option:focus-visible {
+    background: rgba(255, 255, 255, 0.18);
+}
+
+.menu-option.menu-square {
+    width: 56px;
+    height: 56px;
+    flex-basis: 56px;
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    border-radius: 0;
+}
+
+.menu-divider {
+    width: 32px;
+    margin: 4px auto;
+    border: 0;
+    border-top: 2px solid rgba(255, 255, 255, 0.65);
+}
+
+.container{
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    width: auto;
+    min-height: 100vh;
+    padding: 25px 20px 24px;
+    overflow: hidden;
+    background: #f5f5f3;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+}
+
+.map-viewport {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+}
+
+.map-viewport.is-panning {
+    cursor: grabbing;
+}
+
+.map-content {
+    position: absolute;
+    inset: -50%;
+    transform: scale(1);
+    transform-origin: center;
+}
+
+.search-bar {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 360px;
+    margin: 0;
+    padding: 6px 12px;
+    border-radius: 60px;
+    background: rgba(8, 15, 52, 0.72);
+    backdrop-filter: blur(4px) saturate(180%);
+}
+
+.search-bar input{
+    background: transparent;
+    flex: 1;
+    border: 0;
+    outline: none;
+    padding: 14px 16px;
+    font-size: 16px;
+    color: #cac7ff;
+}
+
+::placeholder{
+    color: #cac7ff;
+}
+
+.search-bar button img{
+    width: 25px;
+}
+
+.search-bar button{
+    border: 0;
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    background: #58629b;
+    cursor: pointer;
+}
+
+.map-controls {
+    position: absolute;
+    right: 24px;
+    bottom: 24px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.zoom-controls,
+.floor-controls {
+    display: flex;
+    align-items: center;
+    height: 34px;
+    padding: 2px;
+    border: 1px solid #151515;
+    background: #151515;
+}
+
+.floor-controls {
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.floor-controls.is-active {
+    border-color: #fff;
+    background: #151515;
+}
+
+.zoom-button {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.zoom-button:hover,
+.zoom-button:focus-visible {
+    background: #333;
+}
+
+.zoom-level {
+    min-width: 34px;
+    color: #fff;
+    font-size: 11px;
+    text-align: center;
+}
+
+.floor-select {
+    width: 40px;
+    height: 28px;
+    margin-left: 2px;
+    padding-left: 2px;
+    border: 0;
+    background: #151515;
+    color: #fff;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.floor-controls.is-active .floor-select {
+    background: #151515;
+    color: #fff;
+    font-weight: 700;
+}
+
+.floor-select option:checked {
+    background: #151515;
+    color: #fff;
+}
+
+.floor-select:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+.menu-option img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+}
+
+/* MAP SIDE PANEL */
+
+.interactive-map-section {
+    position: relative;
+}
+
+.map-panel {
+    position: absolute;
+    top: 0;
+    left: 75px;
+    z-index: 5;
+
+    width: 320px;
+    height: 100%;
+    padding: 24px;
+
+    background: #f5f5f3;
+    border-right: 1px solid #d5d5d5;
+
+    overflow-y: auto;
+    box-shadow: 4px 0 12px rgba(0,0,0,0.08);
+}
+
+.map-panel[hidden],
+.panel-content[hidden] {
+    display: none;
+}
+
+.panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.panel-header h2 {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.panel-header button {
+    border: none;
+    background: transparent;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.panel-content h3 {
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+.panel-content p,
+.panel-content li {
+    font-size: 13px;
+    line-height: 1.7;
+    color: #555;
+}
+
+.panel-content ul {
+    padding-left: 20px;
+}
+
+.panel-list {
+    display: flex;
+    flex-direction: column;
+    margin-top: 15px;
+}
+
+.panel-item {
+    padding: 15px 10px;
+    border-bottom: 1px solid #ddd;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.panel-item:hover {
+    background: #e9e9e6;
+}
+
+.panel-content hr {
+    border: 0;
+    border-top: 1px solid #ddd;
+    margin: 25px 0;
+}
+
+.main-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    width: 400px;
+    height: 100vh;
+    height: 100dvh;
+    overflow-y: auto;
+    background: #151515;
+    color: white;
+    padding: 24px 18px;
+    display: flex;
+    flex-direction: column;
+}
+
+.main-menu[hidden] {
+    display: none;
+}
+
+.main-menu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.main-menu-header h2 {
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.main-menu-header button {
+    border: none;
+    background: transparent;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.frequent-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.frequent-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.frequent-card img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    background: #ddd;
+    border-radius: 5px;
+    transition: opacity 0.2s ease;
+}
+
+.frequent-card:hover img {
+    opacity: 0.8;
+}
+
+.frequent-card span {
+    font-size: 12px;
+    color: #151515;
+    font-weight: 500;
+}
+
+.main-menu hr {
+    border: 0;
+    border-top: 1px solid #444;
+    margin-bottom: 20px;
+}
+
+.main-menu-links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* HELP & SUPPORT MODAL */
+
+.help-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(0, 0, 0, 0.45);
+    padding: 20px;
+}
+
+.help-modal-overlay[hidden] {
+    display: none;
+}
+
+.help-modal {
+    width: 100%;
+    max-width: 550px;
+    min-height: 300px;
+
+    background: #f5f5f3;
+    color: #151515;
+
+    padding: 28px;
+    border: 1px solid #151515;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+}
+
+.how-to-modal {
+    max-width: 640px;
+    min-height: 380px;
+}
+
+.help-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding-bottom: 18px;
+    border-bottom: 1px solid #ccc;
+}
+
+.help-modal-header h2 {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.help-modal-header button {
+    border: none;
+    background: transparent;
+    font-size: 20px;
+    cursor: pointer;
+    color: #151515;
+}
+
+.help-modal-content {
+    padding-top: 25px;
+}
+
+.help-modal-content h3 {
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.help-modal-content p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #555;
+    margin-bottom: 15px;
+}
+
+.main-menu-links a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 12px;
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    border-radius: 5px;
+    transition: background 0.2s ease;
+}
+
+.main-menu-links a:hover {
+    background: #333;
+}
+
+.main-menu-links i {
+    width: 20px;
+    text-align: center;
+}
+
+.main-menu-footer {
+    margin-top: auto;
+    border-top: 1px solid #444;
+    padding-top: 18px;
+}
+
+.main-menu-footer p {
+    font-size: 13px;
+}
+
+.main-menu-footer small {
+    color: #999;
+    font-size: 11px;
+}
+
+@media (max-width: 767px) {
+    .main-menu {
+        display: flex;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        min-height: 0;
+        height: 100vh;
+        height: 100dvh;
+        background: #151515;
+    }
+
+    .main-menu[hidden] {
+        display: none;
+    }
+}
+
+@media (max-width: 767px) {
+    html {
+        scrollbar-gutter: auto;
+    }
+
+    .floor-controls.is-active .floor-select {
+    background: #151515;
+    color: #fff;
+    font-weight: 100;
+}
+    body.interactive-map-page {
+        height: 100vh;
+        height: 100dvh;
+        overflow: hidden;
+    }
+
+    .interactive-map-section {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        min-height: 0;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    .container {
+        order: 1;
+        flex: 1 1 auto;
+        width: 100%;
+        min-height: 0;
+        padding: 12px;
+    }
+
+    .map-content {         inset: -30%;
+    }
+
+    .search-bar {
+        width: calc(100% - 8px);
+        max-width: none;
+        margin-inline: auto;
+    }
+
+    .Box {
+        order: 2;
+        width: 100%;
+        min-height: 0;
+        height: auto;
+        flex: 0 0 auto;
+        flex-direction: row;
+        justify-content: space-around;
+        gap: 8px;
+        padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+        border-width: 1px 0 0;
+    }
+
+    .menu-divider {
+        display: none;
+    }
+
+    .map-controls {
+        top: 50%;
+        right: 12px;
+        bottom: auto;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        transform: translateY(-50%);
+    }
+
+    .zoom-controls {
+        flex-direction: column;
+        width: 36px;
+        height: auto;
+    }
+
+    .zoom-button,
+    .floor-select {
+        touch-action: manipulation;
+    }
+
+    .floor-controls {
+        width: 36px;
+        height: 28px;
+        padding: 0;
+    }
+
+    .floor-select {
+        width: 40px;
+        height: 38px;
+        flex: 0 0 40px;
+        margin: 0 0 0 -2px;
+        padding: 0;
+        -webkit-appearance: none;
+        appearance: none;
+        background-image: none;
+        font-size: 16px;
+        text-align: center;
+        text-align-last: center;
+        transform: scale(0.7);
+        transform-origin: center;
+    }
+}
+@media (max-width: 767px) {
+    .map-panel {
+        top: auto;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 55%;
+        max-height: 480px;
+        border-right: none;
+        border-top: 1px solid #ddd;
+    }
+}
+
+@media (max-width: 320px) {
+    .Box {
+        gap: 0;
+        padding-right: 2px;
+        padding-left: 2px;
+    }
+}
+
+@media (max-width: 260px) {
+    .menu-option {
+        width: 40px;
+        height: 40px;
+        flex-basis: 40px;
+    }
+
+    .menu-option.menu-square {
+        width: 44px;
+        height: 44px;
+        flex-basis: 44px;
+    }
+}
+
+@media (max-width: 220px) {
+    .menu-option {
+        width: 36px;
+        height: 36px;
+        flex-basis: 36px;
+    }
+
+    .menu-option.menu-square {
+        width: 40px;
+        height: 40px;
+        flex-basis: 40px;
+    }
+}
+.panorama-overlay{
+    position: fixed;
+    inset: 0;
+
+    z-index: 9999;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(0,0,0,.75);
+}
+
+.panorama-overlay[hidden]{
+    display:none;
+}
+.panorama-panel{
+    width: 90%;
+    max-width: 1200px;
+
+    height: 80vh;
+
+    background: #151515;
+
+    border-radius: 12px;
+
+    overflow: hidden;
+}
+.panorama-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:15px 20px;
+
+    color:white;
+
+    border-bottom:1px solid #333;
+}
+.panorama-header button{
+    border:none;
+    background:none;
+
+    color:white;
+
+    font-size:24px;
+
+    cursor:pointer;
+}
+#panorama{
+    width:100%;
+    height:calc(100% - 60px);
+}
+#panorama{
+    width:100%;
+    height:calc(100% - 60px);
+}
+.map-marker{
+
+    position:absolute;
+
+    border:0;
+    background:transparent;
+    padding:0;
+    color:#151515;
+
+    font-size:32px;
+
+    cursor:pointer;
+
+    z-index:5;
+
+}.library{
+    top:42.5%;
+    left:38.75%;
+}
+
+.registrar{
+    top:53.75%;
+    left:57.5%;
+}
+
+.clinic{
+    top:65%;
+    left:46.25%;
+}
+.floor-map-part1 {
+    position: absolute;
+    width: 300%;
+    height: auto;
+    max-width: none;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+.floor-map-part2 {
+        position: absolute;
+    width: 200%;
+    height: auto;
+    max-width: none;
+    left: 0%;
+    top: 40%;
+    transform: translate(-10%, -50%);
+    pointer-events: none;
+    transform: rotate(270deg);
+}
