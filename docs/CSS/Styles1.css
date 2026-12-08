@@ -691,3 +691,89 @@ body.interactive-map-page {
         flex-basis: 40px;
     }
 }
+.panorama-overlay{
+    position: fixed;
+    inset: 0;
+
+    z-index: 9999;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(0,0,0,.75);
+}
+
+.panorama-overlay[hidden]{
+    display:none;
+}
+.panorama-panel{
+    width: 90%;
+    max-width: 1200px;
+
+    height: 80vh;
+
+    background: #151515;
+
+    border-radius: 12px;
+
+    overflow: hidden;
+}
+.panorama-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:15px 20px;
+
+    color:white;
+
+    border-bottom:1px solid #333;
+}
+.panorama-header button{
+    border:none;
+    background:none;
+
+    color:white;
+
+    font-size:24px;
+
+    cursor:pointer;
+}
+#panorama{
+    width:100%;
+    height:calc(100% - 60px);
+}
+#panorama{
+    width:100%;
+    height:calc(100% - 60px);
+}
+.map-marker{
+
+    position:absolute;
+
+    border:0;
+    background:transparent;
+    padding:0;
+    color:#151515;
+
+    font-size:32px;
+
+    cursor:pointer;
+
+    z-index:5;
+
+}.library{
+    top:40%;
+    left:35%;
+}
+
+.registrar{
+    top:55%;
+    left:60%;
+}
+
+.clinic{
+    top:70%;
+    left:45%;
+}
