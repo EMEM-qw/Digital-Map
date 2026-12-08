@@ -49,6 +49,7 @@ function updateZoom() {
 
 mapViewport.addEventListener("pointerdown", (event) => {
   if (!event.isPrimary || event.button !== 0) return;
+  if (event.target instanceof Element && event.target.closest(".map-marker")) return;
 
   activePointerId = event.pointerId;
   pointerStartX = event.clientX;
