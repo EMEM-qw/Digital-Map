@@ -25,7 +25,7 @@ src="https://cdn.jsdelivr.net/npm/pannellum@2.5.7/build/pannellum.js">
         <i class="fa-regular fa-building" aria-hidden="true"></i>
     </button>
     <button class="menu-option menu-square" type="button" aria-label="Legend" title="Legend" data-panel="map-info">
-        <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+        <i class="fa-solid fa-circle"></i>
     </button>
     <button class="menu-option menu-square" type="button" aria-label="Frequently visited" title="Frequently visited" data-panel="frequent">
         <i class="fa-solid fa-person-running" aria-hidden="true"></i>
@@ -39,40 +39,69 @@ src="https://cdn.jsdelivr.net/npm/pannellum@2.5.7/build/pannellum.js">
 <div class="container">
     <div class="map-viewport" aria-label="Map viewport">
         <div class="map-content" id="mapContent">
-            <img
-src="CSS/Assets/OB1st.svg"
-     class="floor-map-part1"
-     alt="First floor - Part 1">
-
-<img src="CSS/Assets/NB1st.svg"
-     class="floor-map-part2"
-     alt="First floor - Part 2">
->
-            <button class="map-marker library"
-                    type="button"
-                    aria-label="Open 360 view of the Library"
-                    data-location="Library"
-                    data-panorama="CSS/Assets/PANORAMA_CANTEENOLD.jpg">
-                <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
-            </button>
-            <button class="map-marker registrar"
-                    type="button"
-                    aria-label="Open 360 view of the Registrar"
-                    data-location="Registrar"
-                    data-panorama="CSS/Assets/PANORAMA_CANTEENOLD.jpg">
-                <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
-            </button>
-            <button class="map-marker clinic"
-                    type="button"
-                    aria-label="Open 360 view of the Clinic"
-                    data-location="Clinic"
-                    data-panorama="CSS/Assets/PANORAMA_CANTEENOLD.jpg">
-                <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
-            </button>
+            <div class="floor-layer" data-floor="1">
+                <img
+                    src="CSS/Assets/OB1st.svg"
+                    class="floor-map-part1"
+                    alt="First floor - Part 1">
+                <img
+                    src="CSS/Assets/NB1st.svg"
+                    class="floor-map-part2"
+                    alt="First floor - Part 2">
+                <button class="map-marker library"
+                        type="button"
+                        aria-label="Open 360 view of the Library"
+                        data-location="Library"
+                        data-panorama="CSS/Assets/PANORAMA_CANTEENOLD.jpg">
+                    <i class="fa-solid fa-circle"></i>
+                </button>
+            </div>
+            <div class="floor-layer" data-floor="2" hidden>
+                <img
+                    src="CSS/Assets/OB2nd.svg"
+                    class="floor-map-part1"
+                    alt="Second floor - Old Building">
+                <img
+                    src="CSS/Assets/NB2nd.svg"
+                    class="floor-map-part2"
+                    alt="Second floor - New Building">
+            </div>
+            <div class="floor-layer" data-floor="3" hidden>
+                <img
+                    src="CSS/Assets/OB3rd.svg"
+                    class="floor-map-part1"
+                    alt="Third floor - Old Building">
+                <img
+                    src="CSS/Assets/NB3rd.svg"
+                    class="floor-map-part2"
+                    alt="Third floor - New Building">
+            </div>
+            <div class="floor-layer" data-floor="4" hidden>
+                <img
+                    src="CSS/Assets/OB4th.svg"
+                    class="floor-map-part1"
+                    alt="Fourth floor - Old Building">
+                <img
+                    src="CSS/Assets/NB4th.svg"
+                    class="floor-map-part2"
+                    alt="Fourth floor - New Building">
+            </div>
+            <div class="floor-layer" data-floor="5" hidden>
+                <img
+                    src="CSS/Assets/NB5th.svg"
+                    class="floor-map-part2"
+                    alt="Fifth floor - New Building">
+            </div>
+            <div class="floor-layer" data-floor="6" hidden>
+                <img
+                    src="CSS/Assets/NB6th.svg"
+                    class="floor-map-part2"
+                    alt="Sixth floor - New Building">
+            </div>
         </div>
     </div>
     <form action="https://www.google.com/search" class="search-bar" method="get" target="_blank">
-        <input type="text" placeholder="Search anything!" name="q">
+        <input type="text" placeholder="Search for Map Facilities!" name="q">
         <button type="submit"><img src="CSS/Assets/Searchb.svg"></button>
     </form>
     <div class="map-controls">
@@ -87,12 +116,12 @@ src="CSS/Assets/OB1st.svg"
         </div>
         <div class="floor-controls">
             <select class="floor-select" id="floorSelect" aria-label="Select floor" title="Select floor">
-                <option value="1">1F</option>
-                <option value="2">2F</option>
-                <option value="3">3F</option>
-                <option value="4">4F</option>
-                <option value="5">5F</option>
                 <option value="6">6F</option>
+                <option value="5">5F</option>
+                <option value="4">4F</option>
+                <option value="3">3F</option>
+                <option value="2">2F</option>
+                <option value="1" selected>1F</option>
             </select>
         </div>
     </div>
@@ -158,30 +187,30 @@ src="CSS/Assets/OB1st.svg"
 
         <div class="frequent-card">
             <span>Library</span>
-            <img src="CSS/Assets/AR.png" alt="Library">
+            <img src="CSS/Assets/Library.jpeg" alt="Library">
         </div>
 
         <div class="frequent-card">
             <span>New Canteen</span>
-            <img src="CSS/Assets/AR.png" alt="New Canteen">
+            <img src="CSS/Assets/New_Canteen.jpeg" alt="New Canteen">
         </div>
 
         <div class="frequent-card">
             <span>Old Canteen</span>
-            <img src="CSS/Assets/AR.png" alt="Old Canteen">
+            <img src="CSS/Assets/Old_Canteen.jpg" alt="Old Canteen">
         </div>
 
         <div class="frequent-card">
             <span>Registrar</span>
-            <img src="CSS/Assets/AR.png" alt="Registrar">
+            <img src="CSS\Assets\Bookstore.jpg" alt="Registrar">
         </div>
                 <div class="frequent-card">
             <span>School Supplies</span>
-            <img src="CSS/Assets/AR.png" alt="School Supplies">
+            <img src="CSS/Assets/School_Supplies.jpeg" alt="School Supplies">
         </div>
                 <div class="frequent-card">
             <span>BookStore</span>
-            <img src="CSS/Assets/AR.png" alt="BookStore">
+            <img src="CSS\Assets\Bookstore.jpg" alt="BookStore">
         </div>
         
     </div>
