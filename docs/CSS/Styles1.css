@@ -99,9 +99,30 @@ body.interactive-map-page {
 
 .map-content {
     position: absolute;
-    inset: -50%;
+    inset: 15%;
     transform: scale(1);
     transform-origin: center;
+}
+
+.floor-layer {
+    position: absolute;
+    inset: 0;
+}
+
+.floor-layer[hidden] {
+    display: none;
+}
+
+.floor-image-placeholder {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    color: #555;
+    font-size: clamp(16px, 2vw, 24px);
+    text-align: center;
+    pointer-events: none;
 }
 
 .search-bar {
@@ -570,7 +591,8 @@ body.interactive-map-page {
         padding: 12px;
     }
 
-    .map-content {         inset: -30%;
+    .map-content {
+        inset: 15%;
     }
 
     .search-bar {
@@ -751,31 +773,22 @@ body.interactive-map-page {
     border:0;
     background:transparent;
     padding:0;
-    color:#151515;
+    color:darkred;
 
-    font-size:32px;
+    font-size:16px;
 
     cursor:pointer;
 
     z-index:5;
 
 }.library{
-    top:42.5%;
-    left:38.75%;
+    top:37%;
+    left:80%;
 }
 
-.registrar{
-    top:53.75%;
-    left:57.5%;
-}
-
-.clinic{
-    top:65%;
-    left:46.25%;
-}
-.floor-map-part1 {
+.floor-layer[data-floor="1"] .floor-map-part1 {
     position: absolute;
-    width: 300%;
+    width: 400%;
     height: auto;
     max-width: none;
     left: 50%;
@@ -783,9 +796,10 @@ body.interactive-map-page {
     transform: translate(-50%, -50%);
     pointer-events: none;
 }
-.floor-map-part2 {
-        position: absolute;
-    width: 200%;
+
+.floor-layer[data-floor="1"] .floor-map-part2 {
+    position: absolute;
+    width: 300%;
     height: auto;
     max-width: none;
     left: 0%;
@@ -793,4 +807,123 @@ body.interactive-map-page {
     transform: translate(-10%, -50%);
     pointer-events: none;
     transform: rotate(270deg);
+}
+
+.floor-layer[data-floor="2"] .floor-map-part1 {
+    position: absolute;
+    width: 400%;
+    height: auto;
+    max-width: none;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+.floor-layer[data-floor="2"] .floor-map-part2 {
+    position: absolute;
+    width: 400%;
+    height: auto;
+    max-width: none;
+    left: 0%;
+    top: 40%;
+    transform: translate(-10%, -50%);
+    pointer-events: none;
+    transform: rotate(270deg);
+}
+
+.floor-layer[data-floor="3"] .floor-map-part1 {
+    position: absolute;
+    width: 400%;
+    height: auto;
+    max-width: none;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+.floor-layer[data-floor="3"] .floor-map-part2 {
+    position: absolute;
+    width: 300%;
+    height: auto;
+    max-width: none;
+    left: 0%;
+    top: 40%;
+    transform: translate(-10%, -50%);
+    pointer-events: none;
+    transform: rotate(270deg);
+}
+
+.floor-layer[data-floor="4"] .floor-map-part1 {
+    position: absolute;
+    width: 400%;
+    height: auto;
+    max-width: none;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+.floor-layer[data-floor="4"] .floor-map-part2 {
+    position: absolute;
+    width: 300%;
+    height: auto;
+    max-width: none;
+    left: 0%;
+    top: 40%;
+    transform: translate(-10%, -50%);
+    pointer-events: none;
+    transform: rotate(270deg);
+}
+
+.floor-layer[data-floor="5"] .floor-map-part2 {
+    position: absolute;
+    width: 300%;
+    height: auto;
+    max-width: none;
+    left: 0%;
+    top: 40%;
+    transform: translate(-10%, -50%);
+    pointer-events: none;
+    transform: rotate(270deg);
+}
+
+.floor-layer[data-floor="6"] .floor-map-part2 {
+    position: absolute;
+    width: 300%;
+    height: auto;
+    max-width: none;
+    left: 0%;
+    top: 40%;
+    transform: translate(-10%, -50%);
+    pointer-events: none;
+    transform: rotate(270deg);
+}
+
+@media (max-width: 767px) {
+    .floor-layer[data-floor="1"] .map-marker.library {
+        top: 35%;
+        left: 140%;
+    }
+
+    .floor-layer[data-floor="1"] .floor-map-part1,
+    .floor-layer[data-floor="2"] .floor-map-part1,
+    .floor-layer[data-floor="3"] .floor-map-part1,
+    .floor-layer[data-floor="4"] .floor-map-part1 {
+        width: 1220%;
+    }
+
+    .floor-layer[data-floor="1"] .floor-map-part2,
+    .floor-layer[data-floor="3"] .floor-map-part2,
+    .floor-layer[data-floor="4"] .floor-map-part2,
+    .floor-layer[data-floor="5"] .floor-map-part2,
+    .floor-layer[data-floor="6"] .floor-map-part2 {
+        width: 915%;
+    }
+
+    .floor-layer[data-floor="2"] .floor-map-part2 {
+        width: 1220%;
+    }
 }
