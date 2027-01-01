@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Campus Way - Interactive Map</title>
+    <link rel="stylesheet" type="text/css" href="CSS/Styles.css">
+    <link rel="stylesheet" type="text/css" href="CSS/Styles1.css">
+    <link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/pannellum@2.5.7/build/pannellum.css">
+    <link rel=icon type="image/png" href="CSS/Assets/FAVICON..png">
+<script
+src="https://cdn.jsdelivr.net/npm/pannellum@2.5.7/build/pannellum.js">
+</script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css">
+    <script src="JS/map-zoom.js" defer></script>
+</head>
+<body class="interactive-map-page">
+<!-- ------ Section Header ------ -->
+<section class="interactive-map-section">
+<div class="Box">
+    <button class="menu-option" type="button" aria-label="More" title="More">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+    </button>
+    <button class="menu-option menu-square" type="button" aria-label="Facility Directory" title="Facility Directory" data-panel="buildings">
+        <i class="fa-regular fa-building" aria-hidden="true"></i>
+    </button>
+    <button class="menu-option menu-square" type="button" aria-label="Legend" title="Legend" data-panel="map-info">
+        <i class="fa-solid fa-compass"></i>
+  
+    </button>
+    <button class="menu-option menu-square" type="button" aria-label="Frequently visited" title="Frequently visited" data-panel="frequent">
+        <i class="fa-solid fa-person-running" aria-hidden="true"></i>
+    </button>
+    <hr class="menu-divider" aria-hidden="true">
+    <button class="menu-option" type="button" id="backButton" aria-label="Undo last map action" title="Undo last map action" disabled>
+        <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+    </button>
+</div>
+
+<div class="container">
+    <div class="map-viewport" aria-label="Map viewport">
+        <div class="map-content" id="mapContent">
+            <div class="floor-layer" data-floor="1">
+                <img
+                    src="CSS/Assets/OB1st.svg"
+                    class="floor-map-part1"
+                    alt="First floor - Part 1">
+                <img
+                    src="CSS/Assets/NB1st.svg"
+                    class="floor-map-part2"
+                    alt="First floor - Part 2">
+                <button class="map-marker library"
+                        type="button"
+                        aria-label="Open 360 view of the Library"
+                        data-location="Library"
+                        data-scene="library"
+                        data-panorama="CSS/Assets/PANORAMA_CANTEENOLD.jpg">
+                    <i class="fa-solid fa-circle"></i>
+                </button>
+            </div>
+            <div class="floor-layer" data-floor="2" hidden>
+                <img
+                    src="CSS/Assets/OB2nd.svg"
+                    class="floor-map-part1"
+                    alt="Second floor - Old Building">
+                <img
+                    src="CSS/Assets/NB2nd.svg"
+                    class="floor-map-part2"
+                    alt="Second floor - New Building">
+            </div>
+            <div class="floor-layer" data-floor="3" hidden>
+                <img
+                    src="CSS/Assets/OB3rd.svg"
+                    class="floor-map-part1"
+                    alt="Third floor - Old Building">
+                <img
+                    src="CSS/Assets/NB3rd.svg"
+                    class="floor-map-part2"
+                    alt="Third floor - New Building">
+            </div>
+            <div class="floor-layer" data-floor="4" hidden>
+                <img
+                    src="CSS/Assets/OB4th.svg"
+                    class="floor-map-part1"
+                    alt="Fourth floor - Old Building">
+                <img
+                    src="CSS/Assets/NB4th.svg"
+                    class="floor-map-part2"
+                    alt="Fourth floor - New Building">
+            </div>
+            <div class="floor-layer" data-floor="5" hidden>
+                <img
+                    src="CSS/Assets/NB5th.svg"
+                    class="floor-map-part2"
+                    alt="Fifth floor - New Building">
+            </div>
+            <div class="floor-layer" data-floor="6" hidden>
+                <img
+                    src="CSS/Assets/NB6th.svg"
+                    class="floor-map-part2"
+                    alt="Sixth floor - New Building">
+            </div>
+        </div>
+    </div>
+    <form action="https://www.google.com/search" class="search-bar" method="get" target="_blank">
+        <input type="text" placeholder="Search for Map Facilities!" name="q">
+        <button type="submit"><img src="CSS/Assets/Searchb.svg"></button>
+    </form>
+    <div class="map-controls">
+        <div class="zoom-control-stack">
+            <div class="zoom-controls" role="group" aria-label="Map zoom controls">
+                <button class="zoom-button" type="button" data-zoom="-1" aria-label="Zoom out" title="Zoom out">
+                    <i class="fa-solid fa-minus" aria-hidden="true"></i>
+                </button>
+                <output class="zoom-level" aria-live="polite">100%</output>
+                <button class="zoom-button" type="button" data-zoom="1" aria-label="Zoom in" title="Zoom in">
+                    <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+        <button class="panorama-toggle"
+                type="button"
+                id="panoramaToggle"
+                aria-label="Open 360° campus tour"
+                aria-controls="viewerModal"
+                aria-expanded="false"
+                title="Open 360° campus tour">
+            <i class="fa-solid fa-street-view" aria-hidden="true"></i>
+        </button>
+        <div class="floor-controls">
+            <select class="floor-select" id="floorSelect" aria-label="Select floor" title="Select floor">
+                <option value="6">6F</option>
+                <option value="5">5F</option>
+                <option value="4">4F</option>
+                <option value="3">3F</option>
+                <option value="2">2F</option>
+                <option value="1" selected>1F</option>
+            </select>
+        </div>
+    </div>
+</div>
+</section>
+<aside class="map-panel" id="mapPanel" hidden>
+
+    <div class="panel-header">
+        <h2 id="panelTitle">Building Directory</h2>
+
+        <button type="button" id="closePanel" aria-label="Close panel">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+
+    <section class="panel-content" id="buildingsPanel" hidden>
+        <h3>Buildings</h3>
+        <p>Browse the buildings within the campus.</p>
+
+        <div class="panel-list">
+            <div class="panel-item">New Building</div>
+            <div class="panel-item">Old Building</div>
+            <div class="panel-item">Gymnasium</div>
+        </div>
+
+        <hr>
+
+        <h3>Facilities</h3>
+        <p>Browse available campus facilities.</p>
+    
+            <div class="panel-list">
+                <div class="panel-item">New Canteen</div>
+                <div class="panel-item">Old Canteen</div>
+                <div class="panel-item">Alfresco</div>
+                <div class="panel-item">Library</div>
+                <div class="panel-item">Clinic</div>
+                <div class="panel-item">Guidance Office</div>
+                <div class="panel-item">Registrar</div>
+                <div class="panel-item">Principal's Office</div>
+            </div>
+    </section>
+
+    <section class="panel-content" id="mapInfoPanel" hidden>
+        <h3>About the Map</h3>
+        <p>
+            CampusWay is an interactive digital map designed
+            to help visitors navigate FEU Roosevelt – Marikina.
+        </p>
+
+        <h3>How to Navigate</h3>
+        <ul>
+            <li>Use the zoom controls to adjust the map.</li>
+            <li>Select a floor to view its layout.</li>
+            <li>Click a location to view more information.</li>
+        </ul>
+    </section>
+
+   <section class="panel-content" id="frequentPanel" hidden>
+    <h3>Frequently Visited</h3>
+    <p>Explore commonly accessed campus locations.</p>
+
+    <div class="frequent-grid">
+
+        <div class="frequent-card">
+            <span>Library</span>
+            <img src="CSS/Assets/Library.jpg" alt="Library">
+        </div>
+
+        <div class="frequent-card">
+            <span>New Canteen</span>
+            <img src="CSS/Assets/New_Canteen.jpeg" alt="New Canteen">
+        </div>
+
+        <div class="frequent-card">
+            <span>Old Canteen</span>
+            <img src="CSS/Assets/Old_Canteen.jpg" alt="Old Canteen">
+        </div>
+
+        <div class="frequent-card">
+            <span>Registrar</span>
+            <img src="CSS\Assets\Registrar.jpg" alt="Registrar">
+        </div>
+                <div class="frequent-card">
+            <span>School Supplies</span>
+            <img src="CSS/Assets/School_Supplies.jpeg" alt="School Supplies">
+        </div>
+                <div class="frequent-card">
+            <span>BookStore</span>
+            <img src="CSS\Assets\Bookstore.jpg" alt="BookStore">
+        </div>
+        
+    </div>
+</section>
+</aside>
+<aside class="main-menu" id="mainMenu" hidden>
+
+    <div class="main-menu-header">
+        <h2>CampusWay</h2>
+
+        <button type="button" id="closeMainMenu">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+
+    <hr>
+
+    <nav class="main-menu-links">
+        <a href="index.html">
+            <i class="fa-solid fa-house"></i>
+            Home
+        </a>
+
+        <a href="About_Us.html">
+            <i class="fa-solid fa-circle-info"></i>
+            About CampusWay
+        </a>
+
+        <a href="#" id="howToUseButton">
+            <i class="fa-solid fa-book-open"></i>
+            How to Use
+        </a>
+
+        <a href="#" id="feedbackButton">
+            <i class="fa-solid fa-comment"></i>
+            Feedback
+        </a>
+
+        <a href="#" id="helpSupportButton"> 
+            <i class="fa-solid fa-circle-question"></i>
+            Help & Support
+        </a>
+    </nav>
+
+    <div class="main-menu-footer">
+        <p>CampusWay</p>
+        <small>FEU Roosevelt – Marikina</small>
+    </div>
+
+</aside>
+<div class="help-modal-overlay" id="howToUseModal" hidden>
+    <div class="help-modal how-to-modal">
+        <div class="help-modal-header">
+            <h2>How to Use</h2>
+            <button type="button" id="closeHowToUseModal" aria-label="Close">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div class="help-modal-content">
+            <h3>Explore the campus map</h3>
+            <ul>
+                <li>Use the search bar to look up a place.</li>
+                <li>Use the plus and minus controls to zoom in and out.</li>
+                <li>Select a floor to view that level of the campus.</li>
+                <li>Use the sidebar icons to open the building directory, map information, and frequently visited places.</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- HELP & SUPPORT MODAL -->
+<div class="help-modal-overlay" id="helpModal" hidden>
+
+    <div class="help-modal">
+
+        <div class="help-modal-header">
+            <h2>Help & Support</h2>
+
+            <button type="button" id="closeHelpModal" aria-label="Close">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div class="help-modal-content">
+            <h3>How can we help you?</h3>
+
+            <p>
+                Welcome to CampusWay Help & Support.
+                Seek assistance to the nearby Researcher/Research conductor for any inquiries or concerns regarding the interactive map.
+            </p>
+
+            <p>
+                More information and support resources will be
+                available soon.
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+<div class="help-modal-overlay" id="feedbackModal" hidden>
+
+        <div class="help-modal">
+
+
+        <div class="help-modal-header">
+            <h2>Feedback</h2>
+
+            <button type="button" id="closeFeedbackModal" aria-label="Close">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div class="help-modal-content">
+            <p>
+                To share feedback or suggestions, email
+                <a href="mailto:CampusWay@gmail.com">CampusWay@gmail.com</a>.
+            </p>
+        </div>
+
+    </div>
+
+</div>
+<!-- ------ Js Header ------ -->
+ <!-- PANORAMA VIEWER -->
+
+<div class="panorama-overlay"
+     id="viewerModal"
+     role="dialog"
+     aria-modal="true"
+     aria-label="Campus 360° virtual tour"
+     tabindex="-1"
+     hidden>
+
+    <div class="panorama-panel">
+        <div id="panorama"></div>
+
+    </div>
+
+</div>
+ <script>
+const menuModals = [
+    { trigger: "howToUseButton", modal: "howToUseModal", close: "closeHowToUseModal" },
+    { trigger: "feedbackButton", modal: "feedbackModal", close: "closeFeedbackModal" },
+    { trigger: "helpSupportButton", modal: "helpModal", close: "closeHelpModal" }
+];
+
+menuModals.forEach(({ trigger, modal, close }) => {
+    const triggerElement = document.getElementById(trigger);
+    const modalElement = document.getElementById(modal);
+    const closeElement = document.getElementById(close);
+
+    triggerElement.addEventListener("click", (event) => {
+        event.preventDefault();
+        modalElement.hidden = false;
+    });
+
+    closeElement.addEventListener("click", () => {
+        modalElement.hidden = true;
+    });
+
+    modalElement.addEventListener("click", (event) => {
+        if (event.target === modalElement) {
+            modalElement.hidden = true;
+        }
+    });
+});
+
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+        menuModals.forEach(({ modal }) => {
+            document.getElementById(modal).hidden = true;
+        });
+    }
+});
+</script>
+<script>
+const panoramaModal = document.getElementById('viewerModal');
+const panoramaToggle = document.getElementById('panoramaToggle');
+const panoramaContainer = document.getElementById('panorama');
+const backButton = document.getElementById('backButton');
+
+let panoramaViewer = null;
+
+function setBackButtonState(isPanoramaOpen) {
+    const icon = backButton.querySelector('i');
+    const label = isPanoramaOpen ? 'Close 360° view' : 'Undo last map action';
+
+    icon.classList.toggle('fa-rotate-left', !isPanoramaOpen);
+    icon.classList.toggle('fa-xmark', isPanoramaOpen);
+    backButton.setAttribute('aria-label', label);
+    backButton.title = label;
+
+    if (isPanoramaOpen) {
+        backButton.disabled = false;
+    } else if (typeof window.updateMapUndoButton === 'function') {
+        window.updateMapUndoButton();
+    }
+}
+
+backButton.addEventListener('click', () => {
+    if (!panoramaModal.hidden) {
+        closePanorama();
+        return;
+    }
+
+    if (typeof window.undoLastMapAction !== 'function') {
+        console.error('Map undo is unavailable.');
+        return;
+    }
+
+    window.undoLastMapAction();
+});
+
+function setPanoramaToggleState(isOpen) {
+    const label = isOpen ? 'Close 360° campus tour' : 'Open 360° campus tour';
+    panoramaToggle.setAttribute('aria-expanded', String(isOpen));
+    panoramaToggle.setAttribute('aria-label', label);
+    panoramaToggle.title = label;
+}
+
+function closePanorama() {
+    panoramaModal.hidden = true;
+    document.body.classList.remove('panorama-open');
+    setPanoramaToggleState(false);
+    setBackButtonState(false);
+    backButton.blur();
+
+    if (panoramaViewer) {
+        panoramaViewer.destroy();
+        panoramaViewer = null;
+    }
+
+    panoramaContainer.replaceChildren();
+}
+
+function showPanoramaError(locationName) {
+    panoramaContainer.replaceChildren();
+
+    const message = document.createElement('p');
+    message.style.cssText =
+        'color:white;display:grid;place-items:center;height:100%;padding:24px;text-align:center;';
+    message.textContent =
+        `The 360° view for ${locationName} could not be loaded. Check the panorama image and internet connection.`;
+    panoramaContainer.appendChild(message);
+}
+
+const panoramaSceneDetails = {
+    library: {
+        hotspots: [
+            { pitch: 0, yaw: 25, sceneId: 'mainHall' },
+            { pitch: 0, yaw: 155, sceneId: 'campusWalkway' }
+        ]
+    },
+    mainHall: {
+        hotspots: [
+            { pitch: 0, yaw: -25, sceneId: 'library' },
+            { pitch: 0, yaw: 145, sceneId: 'oldCanteen' }
+        ]
+    },
+    oldCanteen: {
+        hotspots: [
+            { pitch: 0, yaw: -35, sceneId: 'mainHall' },
+            { pitch: 0, yaw: 155, sceneId: 'campusWalkway' }
+        ]
+    },
+    campusWalkway: {
+        hotspots: [
+            { pitch: 0, yaw: -25, sceneId: 'library' },
+            { pitch: 0, yaw: 145, sceneId: 'oldCanteen' }
+        ]
+    }
+};
+
+function createPanoramaDirection(hotSpotDiv) {
+    hotSpotDiv.classList.add('panorama-direction-hotspot');
+
+    const marker = document.createElement('span');
+    marker.className = 'panorama-direction-marker';
+
+    const icon = document.createElement('span');
+    icon.className = 'panorama-direction-icon';
+    icon.setAttribute('aria-hidden', 'true');
+
+    const arrow = document.createElement('i');
+    arrow.className = 'fa-solid fa-arrow-up';
+    icon.append(arrow);
+    marker.append(icon);
+    hotSpotDiv.append(marker);
+}
+
+function openPanorama(locationName, panoramaSource, firstScene) {
+    if (panoramaViewer) {
+        panoramaViewer.destroy();
+        panoramaViewer = null;
+    }
+
+    panoramaContainer.replaceChildren();
+    panoramaModal.hidden = false;
+    document.body.classList.add('panorama-open');
+    setPanoramaToggleState(true);
+    setBackButtonState(true);
+
+    if (typeof window.pannellum === 'undefined') {
+        showPanoramaError(locationName);
+        return;
+    }
+
+    if (!panoramaSceneDetails[firstScene]) {
+        console.error(`Unknown panorama scene: ${firstScene}`);
+        showPanoramaError(locationName);
+        return;
+    }
+
+    requestAnimationFrame(() => {
+        try {
+            panoramaViewer = pannellum.viewer('panorama', {
+                default: {
+                    firstScene,
+                    autoLoad: true,
+                    showZoomCtrl: false,
+                    showFullscreenCtrl: false,
+                    compass: false,
+                    hfov: 100,
+                    minHfov: 40,
+                    maxHfov: 120,
+                    sceneFadeDuration: 700
+                },
+                scenes: Object.fromEntries(
+                    Object.entries(panoramaSceneDetails).map(([sceneId, scene]) => [
+                        sceneId,
+                        {
+                            type: 'equirectangular',
+                            panorama: panoramaSource,
+                            hotSpots: scene.hotspots.map(hotspot => ({
+                                pitch: hotspot.pitch,
+                                yaw: hotspot.yaw,
+                                type: 'scene',
+                                sceneId: hotspot.sceneId,
+                                targetYaw: 'same',
+                                targetPitch: 0,
+                                createTooltipFunc: createPanoramaDirection
+                            }))
+                        }
+                    ])
+                ),
+                onError: () => showPanoramaError(locationName)
+            });
+        } catch (error) {
+            console.error('Panellum viewer could not start:', error);
+            showPanoramaError(locationName);
+        }
+    });
+}
+
+document.querySelectorAll('.map-marker').forEach(marker => {
+    marker.addEventListener('click', () => {
+        openPanorama(
+            marker.dataset.location,
+            marker.dataset.panorama,
+            marker.dataset.scene || 'library'
+        );
+    });
+});
+
+panoramaToggle.addEventListener('click', () => {
+    if (!panoramaModal.hidden) {
+        closePanorama();
+        return;
+    }
+
+    openPanorama('Campus Tour', 'CSS/Assets/PANORAMA_CANTEENOLD.jpg', 'library');
+});
+
+panoramaModal.addEventListener('click', event => {
+    if (event.target === panoramaModal) {
+        closePanorama();
+    }
+});
+
+document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !panoramaModal.hidden) {
+        closePanorama();
+    }
+});
+</script>
+ <script>
+    const panel = document.getElementById("mapPanel");
+const title = document.getElementById("panelTitle");
+const closeButton = document.getElementById("closePanel");
+
+const panelButtons = document.querySelectorAll("[data-panel]");
+
+const panelContents = {
+    buildings: {
+        title: "Building Directory",
+        element: document.getElementById("buildingsPanel")
+    },
+
+    "map-info": {
+        title: "Map Information",
+        element: document.getElementById("mapInfoPanel")
+    },
+
+    frequent: {
+        title: "Frequently Visited",
+        element: document.getElementById("frequentPanel")
+    }
+};
+
+function closePanel() {
+    panel.hidden = true;
+    updateToolbarSearchVisibility();
+
+    panelButtons.forEach(button => {
+        button.setAttribute("aria-expanded", "false");
+    });
+}
+
+function updateToolbarSearchVisibility() {
+    const toolbarPanelOpen =
+        !document.getElementById("mapPanel").hidden ||
+        !document.getElementById("mainMenu").hidden;
+    document.body.classList.toggle("toolbar-panels-open", toolbarPanelOpen);
+}
+
+panelButtons.forEach(button => {
+
+    button.setAttribute("aria-expanded", "false");
+
+    button.addEventListener("click", () => {
+
+        const selected = panelContents[button.dataset.panel];
+
+        if (!selected) return;
+
+        const alreadyOpen =
+            !panel.hidden &&
+            button.getAttribute("aria-expanded") === "true";
+
+        if (alreadyOpen) {
+            closePanel();
+            return;
+        }
+
+        Object.values(panelContents).forEach(item => {
+            item.element.hidden = true;
+        });
+
+        selected.element.hidden = false;
+        title.textContent = selected.title;
+
+        panel.hidden = false;
+        updateToolbarSearchVisibility();
+
+        panelButtons.forEach(item => {
+            item.setAttribute("aria-expanded", "false");
+        });
+
+        button.setAttribute("aria-expanded", "true");
+    });
+
+});
+
+closeButton.addEventListener("click", closePanel);
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        closePanel();
+    }
+});
+ </script>
+ <script>
+const menuButton = document.querySelector(
+    '.Box .menu-option[aria-label="More"]'
+);
+
+const sidebar = document.querySelector('.Box');
+const mainMenu = document.getElementById('mainMenu');
+const closeMainMenu = document.getElementById('closeMainMenu');
+
+function closeMainMenuAndRestoreSidebar() {
+    mainMenu.hidden = true;
+    sidebar.hidden = false;
+    updateToolbarSearchVisibility();
+}
+
+menuButton.addEventListener('click', () => {
+    sidebar.hidden = true;
+    mainMenu.hidden = false;
+    updateToolbarSearchVisibility();
+});
+
+closeMainMenu.addEventListener('click', closeMainMenuAndRestoreSidebar);
+
+mainMenu.querySelectorAll('.main-menu-links a').forEach(link => {
+    link.addEventListener('click', () => {
+        if (window.matchMedia('(max-width: 767px)').matches) {
+            closeMainMenuAndRestoreSidebar();
+        }
+    });
+});
+</script>
+</body>
+</html>
